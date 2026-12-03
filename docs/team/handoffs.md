@@ -31,6 +31,10 @@ latest one.
    byte-identical latin woff2 and added Vercel Web Analytics and Speed Insights
    behind the `VERCEL_ENV` production gate. The production build keeps both
    scripts; the local build exits 0. Next: QA Engineer.
+6. [Step 6](handoffs/step6.md): shipped `24e948c` to production as
+   `dpl_7XwZNBfhSk9GgrGSMxPSMvhYBvec`. Both `_vercel` scripts serve 200, the
+   agent surface, seven routes, robots, sitemap and canonical are unchanged, and
+   `4fa8940` is the rollback target. Next: QA Engineer.
 
 ## Blocked
 

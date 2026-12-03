@@ -4,6 +4,16 @@ Dated history of shipped work, releases, and material decisions. Newest first.
 
 ## 2026-12-03
 
+- Step 6 (DevOps Engineer): shipped `24e948c` to production as
+  `dpl_7XwZNBfhSk9GgrGSMxPSMvhYBvec` (`grapheway-pwy9pfmk1`) with a Git build,
+  `Ready` in 32s, and moved `grapheway.6yte96.me` to it. Web Analytics is
+  enabled; free Speed Insights is provisioned and the Plus toggle correctly
+  402s, so nothing was purchased. Both `_vercel` scripts return
+  `200 application/javascript` (4518 and 20277 bytes), the agent surface keeps
+  body hash `452ff0d2…5045`, the seven routes are `200`, unknown is `404`, and
+  robots, sitemap (40 locs), canonical and version `0.3.2` are unchanged. No
+  `set-cookie`, no `www-authenticate`. Rollback target: `4fa8940` /
+  `dpl_8uQboHX1FjB4dUq8XH4keR5ncfFt`; A16 stays with QA. Next: QA Engineer.
 - Step 5 (Frontend Designer): self-hosted Instrument Sans, Instrument Serif and
   JetBrains Mono with `next/font/local` using byte-identical latin woff2, and
   added `@vercel/analytics@2.0.1` and `@vercel/speed-insights@2.1.1` behind the

@@ -13,6 +13,8 @@
     "release:verify": "STRICT_RELEASE=1 node scripts/check-release.mjs"
   },
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
+    "@vercel/speed-insights": "^2.1.1",
     "marked": "^18.3.0",
     "next": "15.5.29",
     "react": "19.1.0",

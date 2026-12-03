@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "6yte96",
+  "agents": {
+    "build": {
+      "disabled": true
+    },
+    "plan": {
+      "hidden": true
+    }
+  }
+}

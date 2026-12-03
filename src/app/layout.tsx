@@ -5,9 +5,13 @@ import { landingFontVars } from "@/lib/landing-fonts";
 import { PROJECT_CONFIG } from "@/config";
 import { SiteChrome } from "@/components/SiteChrome";
 import { canonical, OG_IMAGE } from "@/lib/seo";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const preview =
   process.env.VERCEL_ENV === "preview" || process.env.NEXT_PUBLIC_PREVIEW === "1";
+
+const analyticsEnabled = process.env.VERCEL_ENV === "production";
 
 export const metadata = {
   metadataBase: new URL(PROJECT_CONFIG.meta.url),
@@ -129,6 +133,8 @@ export default function RootLayout({
       </head>
       <body className="gw-landing-body">
         <SiteChrome>{children}</SiteChrome>
+        {analyticsEnabled && <Analytics />}
+        {analyticsEnabled && <SpeedInsights />}
       </body>
     </html>
   );

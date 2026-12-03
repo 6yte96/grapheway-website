@@ -91,18 +91,86 @@ and JSON-LD at the production domain.
 
 ## Deploy
 
-The site deploys on Vercel from this repo. [`vercel.json`](./vercel.json) sets
+Production is one Vercel project: **`grapheway`**. It is Git-connected to
+`6yte96/grapheway-website`, builds `main`, and owns
+`https://grapheway.6yte96.me/`. [`vercel.json`](./vercel.json) sets
 `bun run build`, `out/`, trailing slashes and the static headers (JSON for
 `/.well-known/agent`, immutable caching for `/_next/static/**`).
 
+The `grapheway-website` Vercel project is a leftover from the cutover. It has no
+custom domain and no production alias; it is not a deploy target. The `.vercel`
+link in this repo points at `grapheway`.
+
+### Deploy production
+
+The normal path is Git. Merge to `main`; Vercel builds production from that
+commit.
+
 ```sh
-npx vercel deploy            # preview URL, no production domain
-npx vercel deploy --prod     # production, only after founder approval
+git push origin main
+npx vercel ls grapheway      # wait for a Ready Production deployment
 ```
 
-`vercel.json` deliberately sets no custom domain and no production redirects.
-The custom domain and the old-URL redirect are cutover steps after the preview
-is approved; the live site stays on the monorepo until then.
+To rebuild an existing commit without pushing a new one (the recovery path when
+a build failed for an environmental reason), redeploy the failed deployment in
+the production environment. This keeps the deployment attributed to the same
+commit:
+
+```sh
+npx vercel redeploy <failed-production-deployment-url> --environment production
+```
+
+### Deploy a preview
+
+```sh
+npx vercel deploy            # preview URL, protected by Deployment Protection
+```
+
+A CLI deploy uploads the working directory, not a commit. Run it from a clean
+tree at the commit you intend to ship, or the deployment will not correspond to
+`main` and its git attribution is lost.
+
+### Verify after deploy
+
+```sh
+curl -sI https://grapheway.6yte96.me/.well-known/agent       # 200 application/json
+curl -sI https://grapheway.6yte96.me/.well-known/agent.json  # 200 application/json
+```
+
+Both must return `content-type: application/json; charset=utf-8` and the same
+body. A failed build never moves the alias, so a failed `vercel ls` entry is not
+an outage; a wrong `content-type` on a `Ready` deployment is.
+
+### Rollback
+
+Promote the previous `Ready` production deployment. The alias moves in seconds
+with no rebuild.
+
+```sh
+npx vercel ls grapheway                    # pick the previous Ready Production deployment
+npx vercel promote <that-deployment-url>
+```
+
+Then re-run the two checks above. The current known-good and rollback target are
+recorded in [`docs/team/operations/deployments/production.md`](./docs/team/operations/deployments/production.md).
+
+### Fonts
+
+`src/lib/landing-fonts.ts` self-hosts the three families (Instrument Sans,
+Instrument Serif, JetBrains Mono) with `next/font/local`, latin woff2 only.
+`src/lib/fonts/` holds four byte-identical woff2 files and their OFL 1.1
+licenses. The build makes no Google Fonts request.
+
+Google Fonts had intermittently answered the old `next/font/google` loader with
+a legacy `https://fonts.gstatic.com/l/font?kit=...` URL, which the Next 15.5
+loader cannot parse; the build then failed with
+`TypeError: Cannot read properties of null (reading '1')` in `next/font`. The
+self-host removes that dependency, so a build no longer draws from a third-party
+network.
+
+Changing a family, weight or style now means adding a woff2 file and a new
+byte-for-byte comparison against the old build. Do not reintroduce
+`next/font/google`.
 
 The website repo is released by merging to `main` and deploying. It has no npm
 version bump. `release.json` moves only through the release-sync dispatch from

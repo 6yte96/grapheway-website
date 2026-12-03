@@ -3,9 +3,9 @@
  * Generate the crawl surface from the real route list.
  *
  * Production: public/sitemap.xml with production URLs plus the full robots.txt.
- * Preview: no sitemap and robots.txt `Disallow: /`, because the project page
- * must never compete with the custom domain. The preview origin is never
- * written into the sitemap or canonicals.
+ * Vercel preview (VERCEL_ENV=preview): no sitemap and robots.txt `Disallow: /`,
+ * so a preview URL never competes with the custom domain. The preview origin is
+ * never written into the sitemap or canonicals.
  *
  * SITE_URL is fixed to the production custom domain for every build. Canonicals
  * and JSON-LD come from PROJECT_CONFIG.meta.url, also the production domain.
@@ -18,8 +18,7 @@ const root = process.cwd();
 const SITE_URL = "https://grapheway.6yte96.me";
 const today = new Date().toISOString().slice(0, 10);
 const preview =
-  process.env.NEXT_PUBLIC_PREVIEW === "1" ||
-  Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
+  process.env.VERCEL_ENV === "preview" || process.env.NEXT_PUBLIC_PREVIEW === "1";
 
 if (SITE_URL !== "https://grapheway.6yte96.me") {
   throw new Error(`sitemap: expected SITE_URL, got ${SITE_URL}`);

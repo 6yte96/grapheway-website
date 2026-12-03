@@ -31,8 +31,7 @@ function MenuIcon() {
 }
 
 export function LandingNav({ home = true }: { home?: boolean }) {
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const anchor = (hash: string) => (home ? hash : `${basePath}/${hash}`);
+    const anchor = (hash: string) => (home ? hash : `/${hash}`);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);

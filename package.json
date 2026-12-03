@@ -5,7 +5,7 @@
   "description": "Paper & Ink editorial landing page for Grapheway",
   "scripts": {
     "dev": "node scripts/generate-version.mjs && node scripts/generate-sitemap.mjs && next dev --turbopack",
-    "build": "node scripts/generate-version.mjs && node scripts/check-release.mjs && node scripts/generate-sitemap.mjs && next build",
+    "build": "node scripts/generate-version.mjs && node scripts/check-release.mjs && node scripts/generate-sitemap.mjs && next build && node scripts/finalize-export.mjs",
     "start": "next start",
     "type-check": "tsc --noEmit",
     "sitemap": "node scripts/generate-sitemap.mjs",

@@ -3,8 +3,7 @@ import { PROJECT_CONFIG } from "@/config";
 export function Footer() {
   const { brand, links, meta, nav, support } = PROJECT_CONFIG;
   const currentYear = new Date().getFullYear();
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
+  
   return (
     <footer className="footer">
       <div className="footer-content">
@@ -64,28 +63,28 @@ export function Footer() {
             )}
           </div>
           <div className="footer-links" style={{ marginTop: "0.75rem" }}>
-            <a href={`${basePath}/adopters/`} className="footer-link">
+            <a href={`/adopters/`} className="footer-link">
               Live index
             </a>
-            <a href={`${basePath}/llms.txt`} className="footer-link">
+            <a href={`/llms.txt`} className="footer-link">
               llms.txt
             </a>
-            <a href={`${basePath}/agents.json`} className="footer-link">
+            <a href={`/agents.json`} className="footer-link">
               agents.json
             </a>
-            <a href={`${basePath}/readiness/`} className="footer-link">
+            <a href={`/readiness/`} className="footer-link">
               Readiness index
             </a>
-            <a href={`${basePath}/blog/`} className="footer-link">
+            <a href={`/blog/`} className="footer-link">
               Writing
             </a>
-            <a href={`${basePath}/docs/`} className="footer-link">
+            <a href={`/docs/`} className="footer-link">
               Docs
             </a>
-            <a href={`${basePath}/releases/`} className="footer-link">
+            <a href={`/releases/`} className="footer-link">
               Release notes
             </a>
-            <a href={`${basePath}/setup/`} className="footer-link">
+            <a href={`/setup/`} className="footer-link">
               Agent setup
             </a>
           </div>

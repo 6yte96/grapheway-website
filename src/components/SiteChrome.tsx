@@ -5,18 +5,12 @@ import { landingFontVars } from "@/lib/landing-fonts";
 import { LandingFooter } from "./landing/LandingFooter";
 import { LandingNav } from "./landing/LandingNav";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const selfShelled =
     pathname === "/" ||
-    pathname === basePath ||
-    pathname === `${basePath}/` ||
     pathname === "/docs" ||
-    pathname === "/docs/" ||
-    pathname === `${basePath}/docs` ||
-    pathname === `${basePath}/docs/`;
+    pathname === "/docs/";
 
   if (selfShelled) return <>{children}</>;
 

@@ -48,10 +48,17 @@ async function stampVersion(relativePath) {
   const file = path.join(root, relativePath);
   const data = JSON.parse(await readFile(file, "utf8"));
   data.version = release.version;
-  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
+  return `${JSON.stringify(data, null, 2)}\n`;
 }
 
-await stampVersion("public/.well-known/agent");
-await stampVersion("public/agents.json");
+const agentsText = await stampVersion("public/agents.json");
+await writeFile(path.join(root, "public/agents.json"), agentsText);
+
+// Vercel serves an extensionless file as application/octet-stream even when
+// vercel.json sets Content-Type. Keep the canonical agent path and add a .json
+// copy so a rewrite can return the correct MIME type on Vercel.
+const agentText = await stampVersion("public/.well-known/agent");
+await writeFile(path.join(root, "public/.well-known/agent"), agentText);
+await writeFile(path.join(root, "public/.well-known/agent.json"), agentText);
 
 console.log(`version: ${release.tag} from src/data/release.json`);

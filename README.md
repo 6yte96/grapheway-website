@@ -9,7 +9,7 @@ This repository contains the website only. It is not the grapheway runtime, the
 CLI or the MCP server. Those live in [6yte96/grapheway](https://github.com/6yte96/grapheway).
 
 - Production domain: `https://grapheway.6yte96.me/`
-- Preview (GitHub Pages project site): `https://6yte96.github.io/grapheway-website/`
+- Preview: a Vercel preview deployment URL (no custom domain)
 - Current release content: v0.3.2 Beta
 
 ## Requirements
@@ -29,24 +29,17 @@ bun run build        # static export to out/
 `dev` and `build` both run `scripts/generate-version.mjs` and
 `scripts/generate-sitemap.mjs` first.
 
-### Base path
+### Static export
 
-The site is a static export and the base path is env-driven:
+Vercel serves the site from the domain root, previews included. There is no
+basePath and no subpath. The production shape is the only shape:
 
 ```sh
-# Preview on the GitHub Pages project site
-NEXT_PUBLIC_BASE_PATH=/grapheway-website bun run build
-
-# Production on the custom domain
-NEXT_PUBLIC_BASE_PATH="" bun run build
-
-# Local dev with no env serves from the root
-bun run dev
+bun run build        # static export to out/
 ```
 
-Internal links use `next/link`, which applies the base path automatically.
-Absolute references (favicon, `llms.txt`, `agents.json`, `adopters.json`) read
-`NEXT_PUBLIC_BASE_PATH` directly.
+Absolute references (`favicon`, `llms.txt`, `agents.json`, `adopters.json`) are
+root-relative. Canonical and Open Graph URLs use the production domain.
 
 ## Content and data
 
@@ -83,33 +76,34 @@ invented numbers, human phrasing, no decorative chrome.
 These files are shipped as-is from `public/` and must keep pointing at the
 production domain:
 
-- `.well-known/agent`
+- `.well-known/agent` (served as JSON; Vercel maps it to `.well-known/agent.json`)
 - `agents.json`
 - `llms.txt`
 - `robots.txt`
 - `sitemap.xml` (generated, always the production origin)
 - `version.json`
-- `.nojekyll`
 
 Canonical URLs, Open Graph tags and JSON-LD come from
-`PROJECT_CONFIG.meta.url`, which is `https://grapheway.6yte96.me/`. The preview
-build sets `NEXT_PUBLIC_PREVIEW=1`, emits `robots.txt` with `Disallow: /`, drops
-`sitemap.xml`, and still points its canonical and JSON-LD at the production
-domain.
+`PROJECT_CONFIG.meta.url`, which is `https://grapheway.6yte96.me/`. A Vercel
+preview build (`VERCEL_ENV=preview`) emits `robots.txt` with `Disallow: /`,
+drops `sitemap.xml`, adds `noindex, nofollow`, and still points its canonical
+and JSON-LD at the production domain.
 
 ## Deploy
 
-`.github/workflows/pages.yml` builds on every push to `main` with
-`NEXT_PUBLIC_BASE_PATH=/grapheway-website` and `NEXT_PUBLIC_PREVIEW=1`, asserts
-the preview export (no `CNAME`, no sitemap, production canonical, no old
-`/grapheway` prefix), uploads `out/` and deploys GitHub Pages.
+The site deploys on Vercel from this repo. [`vercel.json`](./vercel.json) sets
+`bun run build`, `out/`, trailing slashes and the static headers (JSON for
+`/.well-known/agent`, immutable caching for `/_next/static/**`).
 
-One-time repository setting: **Settings -> Pages -> Source: GitHub Actions**.
-The `github-pages` environment is owner-controlled.
+```sh
+npx vercel deploy            # preview URL, no production domain
+npx vercel deploy --prod     # production, only after founder approval
+```
 
-The custom domain is not in this repo yet. `public/CNAME` is added only at the
-cutover; until then the live domain stays on the monorepo site.
+`vercel.json` deliberately sets no custom domain and no production redirects.
+The custom domain and the old-URL redirect are cutover steps after the preview
+is approved; the live site stays on the monorepo until then.
 
-The website repo is released by merging to `main` and deploying Pages. It has no
-npm version bump. `release.json` moves only through the release-sync dispatch
-from the core repo (or its manual `workflow_dispatch` fallback).
+The website repo is released by merging to `main` and deploying. It has no npm
+version bump. `release.json` moves only through the release-sync dispatch from
+the core repo (or its manual `workflow_dispatch` fallback).

@@ -6,9 +6,8 @@ import { PROJECT_CONFIG } from "@/config";
 import { SiteChrome } from "@/components/SiteChrome";
 import { canonical, OG_IMAGE } from "@/lib/seo";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const preview =
-  process.env.NEXT_PUBLIC_PREVIEW === "1" || Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
+  process.env.VERCEL_ENV === "preview" || process.env.NEXT_PUBLIC_PREVIEW === "1";
 
 export const metadata = {
   metadataBase: new URL(PROJECT_CONFIG.meta.url),
@@ -36,7 +35,7 @@ export const metadata = {
   icons: {
     icon: [
       {
-        url: `${basePath}/favicon.svg`,
+        url: "/favicon.svg",
         type: "image/svg+xml",
       },
     ],
@@ -110,7 +109,7 @@ export default function RootLayout({
         <link
           rel="icon"
           type="image/svg+xml"
-          href={`${basePath}/favicon.svg`}
+          href="/favicon.svg"
         />
         {/* Font Awesome 6.5.1 Kit */}
         <link

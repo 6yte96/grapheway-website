@@ -1,20 +1,18 @@
 import type { NextConfig } from "next";
 
 /**
- * Static export for GitHub Pages.
+ * Static export for Vercel.
  *
- * Preview (project page): NEXT_PUBLIC_BASE_PATH=/grapheway-website
- * Production (custom domain): NEXT_PUBLIC_BASE_PATH=""
- * Local dev with no env: served from the root.
+ * Vercel serves the site from the domain root, previews included, so there is
+ * no basePath. The custom domain is not configured here.
  */
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
-  basePath: process.env.NEXT_PUBLIC_BASE_PATH ?? "",
+  trailingSlash: true,
   images: {
     unoptimized: true,
   },
-  trailingSlash: true,
 };
 
 export default nextConfig;

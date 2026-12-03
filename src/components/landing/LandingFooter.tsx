@@ -3,7 +3,6 @@ import { Mark } from "./Mark";
 import { OfflineNotice } from "./OfflineNotice";
 import { footer, site } from "./content";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function LandingFooter({ home = true }: { home?: boolean }) {
   const year = new Date().getFullYear();
@@ -43,7 +42,7 @@ export function LandingFooter({ home = true }: { home?: boolean }) {
                       </li>
                     ) : !home && link.href.startsWith("#") ? (
                       <li key={link.href}>
-                        <a href={`${basePath}/${link.href}`}>{link.label}</a>
+                        <a href={`/${link.href}`}>{link.label}</a>
                       </li>
                     ) : (
                       <li key={link.href}>
@@ -62,9 +61,9 @@ export function LandingFooter({ home = true }: { home?: boolean }) {
             &copy; {year} grapheway contributors. {site.license} License.
           </p>
           <div className="gw-footer__meta">
-            <a href={`${basePath}/llms.txt`}>llms.txt</a>
-            <a href={`${basePath}/agents.json`}>agents.json</a>
-            <a href={`${basePath}/version.json`}>version.json</a>
+            <a href={`/llms.txt`}>llms.txt</a>
+            <a href={`/agents.json`}>agents.json</a>
+            <a href={`/version.json`}>version.json</a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

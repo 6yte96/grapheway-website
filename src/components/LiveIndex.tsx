@@ -5,8 +5,6 @@ import Link from "next/link";
 import { PROJECT_CONFIG } from "@/config";
 import { ArrowUpRight } from "./sub/Arrow";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-
 const ADOPT_URL =
   "https://github.com/6yte96/grapheway/issues/new?template=adopt.yml&title=%5Badopt%5D+";
 const INDEX_URL = "https://grapheway.6yte96.me/adopters/";
@@ -61,7 +59,7 @@ export function LiveIndex() {
       setFailed(false);
 
       const [index, github, npm] = await Promise.allSettled([
-        fetch(`${BASE}/adopters.json`, { cache: "no-store" }).then((r) =>
+        fetch(`/adopters.json`, { cache: "no-store" }).then((r) =>
           r.ok ? r.json() : Promise.reject(new Error("index")),
         ),
         fetch("https://api.github.com/repos/6yte96/grapheway", {
@@ -147,7 +145,7 @@ export function LiveIndex() {
       <noscript>
         <p className="gw-noscript">
           Live counts need JavaScript. Read{" "}
-          <a href={`${BASE}/adopters.json`}>adopters.json</a> for the raw index.
+          <a href={`/adopters.json`}>adopters.json</a> for the raw index.
         </p>
       </noscript>
 
@@ -167,7 +165,7 @@ export function LiveIndex() {
               Try again
             </button>{" "}
             or read{" "}
-            <a href={`${BASE}/adopters.json`}>adopters.json</a> directly.
+            <a href={`/adopters.json`}>adopters.json</a> directly.
           </div>
         ) : sites.length === 0 ? (
           <div className="gw-live__empty">{liveIndex.empty}</div>

@@ -3,7 +3,7 @@ import { Mark } from "./Mark";
 import { OfflineNotice } from "./OfflineNotice";
 import { footer, site } from "./content";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/grapheway";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function LandingFooter({ home = true }: { home?: boolean }) {
   const year = new Date().getFullYear();

@@ -3,7 +3,7 @@ import { PROJECT_CONFIG } from "@/config";
 export function Footer() {
   const { brand, links, meta, nav, support } = PROJECT_CONFIG;
   const currentYear = new Date().getFullYear();
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/grapheway";
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   return (
     <footer className="footer">

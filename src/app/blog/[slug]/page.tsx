@@ -53,7 +53,7 @@ export default async function ArticlePage({
   if (!article) notFound();
 
   const source = readFileSync(
-    join(process.cwd(), "..", "docs", "articles", article.file),
+    join(process.cwd(), article.file),
     "utf-8",
   );
   const markdown = source.replace(/^# .+\r?\n/, "").trim();

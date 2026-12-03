@@ -1,38 +1,57 @@
 /**
- * Publish the package version at /version.json.
+ * Generate the version surfaces from src/data/release.json.
  *
- * Search engines cache the GitHub README and the npm page independently. This
- * file gives them, and any agent, one canonical URL for the current release.
- * It is generated from packages/grapheway/package.json at build time.
+ * src/data/release.json is the single version source for the site. It is
+ * written by the release-sync dispatch (or the manual fallback), never by a
+ * parent package.json read and never by fetching npm.
+ *
+ * Outputs:
+ *   public/version.json      current release, npm, changelog, website links
+ *   public/.well-known/agent version field
+ *   public/agents.json       version field
+ *
+ * scripts/check-release.mjs runs separately as a build-time npm check.
  */
 import { readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const website = path.resolve(here, "..");
-const repoRoot = path.resolve(website, "..");
+const root = path.resolve(here, "..");
+const releasePath = path.join(root, "src", "data", "release.json");
 
-const pkg = JSON.parse(
-  await readFile(path.join(repoRoot, "packages/grapheway/package.json"), "utf8"),
-);
+const release = JSON.parse(await readFile(releasePath, "utf8"));
 
-const version = pkg.version;
-const repo = "https://github.com/6yte96/grapheway";
-const data = {
-  name: "grapheway",
-  version,
-  status: version.split(".")[0] === "0" ? "beta" : "stable",
-  npm: "https://www.npmjs.com/package/grapheway",
-  repository: repo,
-  release: `${repo}/releases/tag/v${version}`,
-  changelog: `${repo}/blob/main/CHANGELOG.md`,
-  website: "https://grapheway.6yte96.me/",
+for (const field of ["name", "version", "tag", "date", "status"]) {
+  if (typeof release[field] !== "string" || !release[field]) {
+    throw new Error(`release.json: missing or empty "${field}"`);
+  }
+}
+
+const versionData = {
+  name: release.name,
+  version: release.version,
+  tag: release.tag,
+  date: release.date,
+  npm: release.npm,
+  release: release.release,
+  changelog: release.changelog,
+  status: release.status,
 };
 
 await writeFile(
-  path.join(website, "public/version.json"),
-  `${JSON.stringify(data, null, 2)}\n`,
+  path.join(root, "public", "version.json"),
+  `${JSON.stringify(versionData, null, 2)}\n`,
 );
 
-console.log(`version: ${version}`);
+async function stampVersion(relativePath) {
+  const file = path.join(root, relativePath);
+  const data = JSON.parse(await readFile(file, "utf8"));
+  data.version = release.version;
+  await writeFile(file, `${JSON.stringify(data, null, 2)}\n`);
+}
+
+await stampVersion("public/.well-known/agent");
+await stampVersion("public/agents.json");
+
+console.log(`version: ${release.tag} from src/data/release.json`);

@@ -6,7 +6,7 @@
     "date": "2026-11-24",
     "readingTime": "7 min",
     "tags": ["AI agents", "agent readiness", "SEO", "GEO"],
-    "file": "01-agent-readiness-checklist.md"
+    "file": "content/articles/01-agent-readiness-checklist.md"
   },
   {
     "slug": "website-mcp-server",
@@ -15,7 +15,7 @@
     "date": "2026-11-24",
     "readingTime": "6 min",
     "tags": ["MCP", "AI agents", "tutorial", "web"],
-    "file": "02-website-mcp-server.md"
+    "file": "content/articles/02-website-mcp-server.md"
   },
   {
     "slug": "llms-txt-live-graph",
@@ -24,6 +24,6 @@
     "date": "2026-11-24",
     "readingTime": "6 min",
     "tags": ["llms.txt", "GEO", "SEO", "knowledge graph"],
-    "file": "03-llms-txt-is-not-enough.md"
+    "file": "content/articles/03-llms-txt-is-not-enough.md"
   }
 ]

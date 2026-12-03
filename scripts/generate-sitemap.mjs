@@ -1,17 +1,87 @@
 #!/usr/bin/env node
 /**
- * Generate public/sitemap.xml from the real route list.
+ * Generate the crawl surface from the real route list.
  *
- * Runs before `next dev` and `next build`. It includes every readiness report
- * so the 30 detail pages are crawlable, not just the ten linked on the index.
+ * Production: public/sitemap.xml with production URLs plus the full robots.txt.
+ * Preview: no sitemap and robots.txt `Disallow: /`, because the project page
+ * must never compete with the custom domain. The preview origin is never
+ * written into the sitemap or canonicals.
+ *
+ * SITE_URL is fixed to the production custom domain for every build. Canonicals
+ * and JSON-LD come from PROJECT_CONFIG.meta.url, also the production domain.
  */
 
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const root = process.cwd();
-const base = "https://grapheway.6yte96.me";
+const SITE_URL = "https://grapheway.6yte96.me";
 const today = new Date().toISOString().slice(0, 10);
+const preview =
+  process.env.NEXT_PUBLIC_PREVIEW === "1" ||
+  Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
+
+if (SITE_URL !== "https://grapheway.6yte96.me") {
+  throw new Error(`sitemap: expected SITE_URL, got ${SITE_URL}`);
+}
+
+const sitemapPath = join(root, "public", "sitemap.xml");
+const robotsPath = join(root, "public", "robots.txt");
+
+const robots = `# Grapheway, agent-readable by design.
+# The landing page is a static agent surface: llms.txt, agents.json and JSON-LD.
+
+User-agent: *
+Allow: /
+
+# Search + retrieval agents: read and cite this site.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# User-triggered agents: fetch on behalf of a human.
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Google-Agent
+Allow: /
+
+# Training crawlers: allowed here because this is an open-source project page.
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+Sitemap: ${SITE_URL}/sitemap.xml
+`;
+
+if (preview) {
+  await rm(sitemapPath, { force: true });
+  await writeFile(
+    robotsPath,
+    "# Preview build. The production site is https://grapheway.6yte96.me/.\nUser-agent: *\nDisallow: /\n",
+  );
+  console.log("sitemap: skipped (preview, noindex)");
+  process.exit(0);
+}
 
 const data = JSON.parse(
   await readFile(join(root, "src", "data", "agent-readiness.json"), "utf-8"),
@@ -42,7 +112,7 @@ const pages = [
 
 const entries = pages
   .map((page) => {
-    const loc = page.path ? `${base}/${page.path}/` : `${base}/`;
+    const loc = page.path ? `${SITE_URL}/${page.path}/` : `${SITE_URL}/`;
     return `  <url>
     <loc>${loc}</loc>
     <lastmod>${today}</lastmod>
@@ -58,5 +128,6 @@ ${entries}
 </urlset>
 `;
 
-await writeFile(join(root, "public", "sitemap.xml"), xml, "utf-8");
+await writeFile(sitemapPath, xml, "utf-8");
+await writeFile(robotsPath, robots);
 console.log(`sitemap: ${pages.length} URLs`);

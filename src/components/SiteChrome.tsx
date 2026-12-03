@@ -5,7 +5,7 @@ import { landingFontVars } from "@/lib/landing-fonts";
 import { LandingFooter } from "./landing/LandingFooter";
 import { LandingNav } from "./landing/LandingNav";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/grapheway";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

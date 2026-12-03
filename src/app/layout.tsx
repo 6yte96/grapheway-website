@@ -6,7 +6,9 @@ import { PROJECT_CONFIG } from "@/config";
 import { SiteChrome } from "@/components/SiteChrome";
 import { canonical, OG_IMAGE } from "@/lib/seo";
 
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/grapheway";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const preview =
+  process.env.NEXT_PUBLIC_PREVIEW === "1" || Boolean(process.env.NEXT_PUBLIC_BASE_PATH);
 
 export const metadata = {
   metadataBase: new URL(PROJECT_CONFIG.meta.url),
@@ -15,6 +17,7 @@ export const metadata = {
   description: PROJECT_CONFIG.meta.description,
   keywords: PROJECT_CONFIG.meta.keywords,
   authors: [{ name: PROJECT_CONFIG.meta.author }],
+  robots: preview ? { index: false, follow: false } : { index: true, follow: true },
   openGraph: {
     title: PROJECT_CONFIG.meta.title,
     description: PROJECT_CONFIG.meta.description,

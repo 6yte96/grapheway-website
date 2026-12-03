@@ -5,7 +5,7 @@ import Link from "next/link";
 import { PROJECT_CONFIG } from "@/config";
 import { ArrowUpRight } from "./sub/Arrow";
 
-const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "/grapheway";
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
 const ADOPT_URL =
   "https://github.com/6yte96/grapheway/issues/new?template=adopt.yml&title=%5Badopt%5D+";

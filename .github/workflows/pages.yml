@@ -1,0 +1,81 @@
+name: Deploy website preview to GitHub Pages
+
+# Preview only: https://6yte96.github.io/grapheway-website/
+# The custom domain (https://grapheway.6yte96.me) stays on the monorepo until
+# the cutover. Do not add public/CNAME here before that move.
+#
+# One-time repo setting: Settings -> Pages -> Source: GitHub Actions.
+# The github-pages environment is owner-controlled.
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Type check
+        run: bun run type-check
+
+      - name: Build static export for the project page
+        env:
+          NEXT_PUBLIC_BASE_PATH: /grapheway-website
+          NEXT_PUBLIC_PREVIEW: "1"
+        run: bun run build
+
+      - name: Assert preview export
+        run: |
+          test ! -e out/CNAME
+          test ! -e out/sitemap.xml
+          grep -q 'Disallow: /' out/robots.txt
+          grep -q 'rel="canonical" href="https://grapheway.6yte96.me/"' out/index.html
+          if grep -rq '/grapheway/_next' out; then
+            echo "old /grapheway base path leaked into the preview export"
+            exit 1
+          fi
+          if grep -rq '6yte96.github.io/grapheway-website' out --include='*.html'; then
+            echo "preview origin leaked into rendered HTML"
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

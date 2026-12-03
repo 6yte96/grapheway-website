@@ -1,10 +1,13 @@
 /**
  * ============================================================================
  * GRAPHEWAY LANDING PAGE CONFIGURATION
- * All content verified against the repository (v0.3.2).
+ * Version fields derive from src/data/release.json, the single version source.
  * See CONTENT_RULES.md: no dummy data, human phrasing, no chrome.
  * ============================================================================
  */
+import release from "./src/data/release.json";
+
+const releaseLabel = `${release.tag}${release.status === "beta" ? " (Beta)" : ""}`;
 
 export interface ProjectConfig {
   meta: {
@@ -135,7 +138,7 @@ export const PROJECT_CONFIG: ProjectConfig = {
     ],
     url: "https://grapheway.6yte96.me/",
     author: "6yte96",
-    version: "v0.3.2 (Beta)",
+    version: releaseLabel,
   },
   brand: {
     name: "grapheway",
@@ -152,7 +155,7 @@ export const PROJECT_CONFIG: ProjectConfig = {
     { id: "architecture", label: "Source" },
   ],
   hero: {
-    issueBadge: "v0.3.2",
+    issueBadge: release.tag,
     titleLines: {
       before: "Agents Stop",
       highlight: "Scraping",

@@ -1,4 +1,4 @@
-# Grapheway — agent-readable by design.
+# Grapheway, agent-readable by design.
 # The landing page is a static agent surface: llms.txt, agents.json and JSON-LD.
 
 User-agent: *

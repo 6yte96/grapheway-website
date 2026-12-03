@@ -1,0 +1,10 @@
+{
+  "name": "grapheway",
+  "version": "0.3.2",
+  "tag": "v0.3.2",
+  "date": "2026-12-03",
+  "npm": "https://www.npmjs.com/package/grapheway",
+  "release": "https://github.com/6yte96/grapheway/releases/tag/v0.3.2",
+  "changelog": "https://github.com/6yte96/grapheway/blob/main/CHANGELOG.md",
+  "status": "beta"
+}

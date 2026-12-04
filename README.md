@@ -1,9 +1,14 @@
 # Grapheway Website
 
-The public website for [grapheway](https://grapheway.6yte96.me/): an editorial
-landing page, docs, the Agent Readiness Index, the adoption index, releases and
-the blog. Built on the [Broadsheet editorial template](https://github.com/6yte96/minimalism)
-(Next.js 15 App Router, static export, Paper & Ink design system).
+The public website for [grapheway](https://grapheway.6yte96.me/): a
+developer-focused landing page, docs, the Agent Readiness Index, the adoption
+index, releases and the blog. Built with Next.js 15 App Router, React 19,
+TypeScript and a static export.
+
+The landing page is a console-grade dark surface in
+[`src/components/dev/`](./src/components/dev) with its own stylesheet,
+[`src/app/landing-dev.css`](./src/app/landing-dev.css). The docs, blog, indexes,
+setup and release pages keep the existing editorial shell.
 
 This repository contains the website only. It is not the grapheway runtime, the
 CLI or the MCP server. Those live in [6yte96/grapheway](https://github.com/6yte96/grapheway).
@@ -45,7 +50,10 @@ root-relative. Canonical and Open Graph URLs use the production domain.
 
 | Source | What it drives |
 |--------|----------------|
-| [`project.config.ts`](./project.config.ts) | All landing and page copy (version imported from `release.json`) |
+| [`src/components/dev/`](./src/components/dev) | Landing page copy, demo graph, protocol tabs and interactive console |
+| [`src/app/landing-dev.css`](./src/app/landing-dev.css) | Landing page tokens, layout and all six interactive states |
+| [`project.config.ts`](./project.config.ts) | Site metadata, shared config and subpage copy (version imported from `release.json`) |
+| [`src/components/landing/`](./src/components/landing) | Editorial shell used by docs, blog, setup and the indexes |
 | [`content/articles/`](./content/articles) | Blog article Markdown, rendered at build time |
 | [`src/data/articles.json`](./src/data/articles.json) | Blog slugs, titles, dates and source files |
 | [`src/data/release.json`](./src/data/release.json) | The single version source for the site |

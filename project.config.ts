@@ -121,14 +121,15 @@ export interface ProjectConfig {
 
 export const PROJECT_CONFIG: ProjectConfig = {
   meta: {
-    title: "Grapheway. Every website, an open door for AI agents.",
+    title: "Grapheway: the open protocol for agent-ready websites",
     description:
-      "Turn any website into a live, typed knowledge graph and MCP server. Agents search it, read it, and act on it. Zero dependencies, no account, no API key.",
+      "Turn any website into a live, typed knowledge graph and a native MCP endpoint. Agents discover, traverse, search and act on your content. Zero dependencies, no scraping, no fees.",
     keywords: [
       "grapheway",
       "mcp",
       "model context protocol",
       "knowledge graph",
+      "agent-ready websites",
       "ai agents",
       "llms.txt",
       "agent protocol",

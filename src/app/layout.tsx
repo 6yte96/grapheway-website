@@ -1,5 +1,6 @@
 import "./globals.css";
 import "./landing.css";
+import "./landing-dev.css";
 import "./subpage.css";
 import { landingFontVars } from "@/lib/landing-fonts";
 import { PROJECT_CONFIG } from "@/config";
@@ -27,7 +28,7 @@ export const metadata = {
     url: PROJECT_CONFIG.meta.url,
     siteName: PROJECT_CONFIG.brand.name,
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "grapheway, an open door for AI agents on every website" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Grapheway, your site opens its own door to AI agents" }],
   },
   twitter: {
     card: "summary_large_image",

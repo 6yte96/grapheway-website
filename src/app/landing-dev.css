@@ -933,7 +933,7 @@ body:has(.gw-dev) {
 
 .dev-hero__console {
   position: relative;
-  margin-top: clamp(32px, 4.5vw, 52px);
+  margin-top: clamp(26px, 3.5vw, 40px);
   animation: dev-rise 800ms 140ms var(--ease) both;
 }
 

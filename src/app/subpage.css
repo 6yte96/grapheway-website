@@ -785,7 +785,7 @@
   overflow-x: auto;
   border: 1px solid var(--gw-line);
   border-radius: 6px;
-  background: #090b09;
+  background: #0c0c0f;
   font-family: var(--gw-mono);
   font-size: 10.5px;
   line-height: 1.7;
@@ -1166,11 +1166,11 @@
   overflow: auto;
   border: 1px solid var(--gw-line-2);
   border-radius: 12px;
-  background: #090b09;
+  background: #0c0c0f;
   font-family: var(--gw-mono);
   font-size: 11.5px;
   line-height: 1.75;
-  color: #b9beb2;
+  color: #d4d4d8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font-variant-ligatures: none;
@@ -1469,7 +1469,7 @@
   padding: 7px 9px;
   border: 1px solid var(--gw-line);
   border-radius: 6px;
-  background: #090b09;
+  background: #0c0c0f;
   font-family: var(--gw-mono);
   font-size: 9.5px;
   line-height: 1.6;

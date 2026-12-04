@@ -9,7 +9,6 @@ export default function NotFound() {
   return (
     <section className="gw-sub gw-404">
       <div className="gw-wrap">
-        <span className="gw-kicker">404</span>
         <h1>This path is not on the graph.</h1>
         <p>
           The page you asked for does not exist. Start from the landing page,

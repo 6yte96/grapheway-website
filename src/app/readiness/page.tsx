@@ -47,7 +47,6 @@ export default function ReadinessPage() {
 
         <header className="gw-sub__hero gw-sub__hero--wide">
           <div className="gw-sub__hero-top">
-            <span className="gw-kicker">Agent readiness</span>
             <span className="gw-sub__live">
               <span className="gw-sub__live-dot" aria-hidden="true" />
               Live audit

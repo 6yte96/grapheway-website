@@ -1,4 +1,4 @@
-import { ArrowRight, CheckIcon, GraphMark, SparkIcon } from "./icons";
+import { ArrowRight, CheckIcon, GraphMark } from "./icons";
 
 const BLOCKS = [
   {
@@ -51,9 +51,6 @@ export function Narrative() {
       <div className="dev-wrap">
         <div className="dev-narrative__grid">
           <div className="dev-narrative__aside">
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">/</span> why we built grapheway
-            </p>
             <h2 className="dev-h2" id="why-title">
               The web should{" "}
               <br />
@@ -86,9 +83,6 @@ export function Narrative() {
                 <div className="dev-narrative__block-head">
                   <span className="dev-narrative__n">{block.n}</span>
                   <span className="dev-narrative__rule" aria-hidden="true" />
-                  <span className="dev-narrative__kicker">
-                    <SparkIcon size={12} /> principle
-                  </span>
                 </div>
                 <h3>{block.title}</h3>
                 <p>{block.body}</p>

@@ -17,7 +17,6 @@ export default function SetupPage() {
     <section className="gw-sub">
       <div className="gw-wrap">
         <header className="gw-sub__hero">
-          <span className="gw-kicker">Agent setup</span>
           <h1 className="gw-sub__title">{agentSetup.title}</h1>
           <p className="gw-sub__lede">{agentSetup.subtitle}</p>
           <div className="gw-sub__meta">

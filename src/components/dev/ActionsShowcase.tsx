@@ -319,9 +319,6 @@ export function ActionsShowcase() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">05</span> / actions & compat
-            </p>
             <h2 className="dev-h2" id="actions-title">
               The site stays in charge.
             </h2>

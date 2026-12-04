@@ -44,9 +44,6 @@ export function Traversal() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">04</span> / deterministic traversal
-            </p>
             <h2 className="dev-h2" id="traversal-title">
               Stop guessing the DOM.{" "}
               <br />

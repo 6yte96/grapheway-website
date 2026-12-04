@@ -144,7 +144,7 @@ export const PROJECT_CONFIG: ProjectConfig = {
   brand: {
     name: "grapheway",
     domainSuffix: "",
-    tagline: "Your site opens its own door to AI agents",
+    tagline: "Turn your site into a live graph for AI agents",
     handle: "6yte96",
   },
   nav: [
@@ -163,7 +163,7 @@ export const PROJECT_CONFIG: ProjectConfig = {
       after: "Your Site",
     },
     description:
-      "Grapheway turns your website into a live, typed knowledge graph that AI agents discover, traverse, search, and act on. One package, zero dependencies, no paid crawlers. Your site opens its own door.",
+      "Grapheway turns your website into a live, typed knowledge graph that AI agents discover, traverse, search, and act on. One package, zero dependencies, no paid crawlers. Expose typed nodes, edges, actions and a native MCP endpoint from one config.",
     primaryCta: {
       text: "See a Probe Run",
       href: "#playground",

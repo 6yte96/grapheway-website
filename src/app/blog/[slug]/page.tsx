@@ -102,7 +102,6 @@ export default async function ArticlePage({
         </Link>
 
         <header className="gw-article__head">
-          <span className="gw-kicker">Writing</span>
           <h1 className="gw-article__title">{article.title}</h1>
           <p className="gw-article__deck">{article.description}</p>
           <div className="gw-article__meta">

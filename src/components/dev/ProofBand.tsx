@@ -12,9 +12,6 @@ export function ProofBand() {
     <section className="dev-proofband" aria-label="Measured results">
       <div className="dev-wrap dev-proofband__inner">
         <div className="dev-proofband__intro">
-          <p className="dev-eyebrow">
-            <span className="dev-eyebrow__slash">/</span> measured, not claimed
-          </p>
           <p className="dev-proofband__line">
             A public audit of 30 documentation sites. The gap is structure, not
             content.

@@ -197,9 +197,6 @@ export function ProbeDemo() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">03</span> / agent probe
-            </p>
             <h2 className="dev-h2" id="probe-title">
               Any legacy site.{" "}
               <br />

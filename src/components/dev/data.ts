@@ -428,63 +428,54 @@ export const EXPORTS = [
   },
 ] as const;
 
-export const USE_CASE_FILTERS = [
-  "All",
-  "Documentation",
-  "E-Commerce",
-  "Developer APIs",
-  "SaaS Apps",
-  "Agent Tooling",
-] as const;
-
 export const USE_CASES = [
   {
     category: "Documentation",
     title: "Docs knowledge graph",
     description:
       "Pages and sections become typed nodes. Agents run graph_search and graph_path instead of guessing which nav link matters.",
-    footer: "graph_search → graph_path → get_page",
-    tag: "GRAPH",
+    flow: ["graph_search", "graph_path", "get_page"],
+    footer: "GET /graph/v1/search, GET /graph/v1/path",
   },
   {
     category: "E-Commerce",
     title: "Agentic checkout action",
     description:
       "One checkout handler, exposed identically over HTTP and MCP, with authorize, body limits, timeouts and an audit hook.",
+    flow: ["authorize", "POST /agent/action", "tools/call"],
     footer: "POST /agent/action, tools/call",
-    tag: "ACTIONS",
   },
   {
     category: "Developer APIs",
     title: "Legacy docs probe",
     description:
       "Point probe at a docs site that will never install anything. Serve the same surface locally or export graph.json and config.json.",
+    flow: ["probe <url>", "graph.json", "localhost/mcp"],
     footer: "npx grapheway probe <url>",
-    tag: "PROBE",
   },
   {
     category: "SaaS Apps",
     title: "Multi-framework middleware",
     description:
       "The same handler behind Next.js, Hono, Express, node:http or a Fetch runtime. Mount once, keep your stack.",
+    flow: ["Hono", "Express", "Next.js", "Fetch"],
     footer: "toFetchHandler, toHonoHandler, toExpressHandler",
-    tag: "ADAPTERS",
   },
   {
     category: "Agent Tooling",
     title: "MCP tool surface",
     description:
       "Claude, Cursor and VS Code get graph tools, your actions and page markdown as native MCP resources. Streamable HTTP or stdio.",
+    flow: ["tools/list", "graph_node", "resources/read"],
     footer: "POST /mcp, npx grapheway mcp",
-    tag: "MCP",
   },
   {
     category: "Developer APIs",
     title: "Static host compat",
     description:
       "For hosts that cannot run code, generate llms.txt, robots.txt and sitemap.xml from the same config. No runtime required.",
+    flow: ["llms.txt", "robots.txt", "sitemap.xml"],
     footer: "grapheway generate --out public",
-    tag: "COMPAT",
   },
 ] as const;
 

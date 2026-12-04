@@ -113,7 +113,7 @@ export function LandingNav({ home = true }: { home?: boolean }) {
         <div className="gw-wrap gw-nav__inner">
           <Link href="/" className="gw-brand">
             <Mark size={22} />
-            <span className="gw-brand__name">grapheway</span>
+            <span className="gw-brand__name">Grapheway</span>
             <span className="gw-brand__beta">beta</span>
             <span className="gw-sr-only"> home</span>
           </Link>
@@ -143,8 +143,8 @@ export function LandingNav({ home = true }: { home?: boolean }) {
               <GitHubIcon />
               <span>GitHub</span>
             </a>
-            <a className="gw-btn gw-btn--accent gw-nav__install" href={anchor("#install")}>
-              Install
+            <a className="gw-btn gw-btn--accent gw-nav__install" href={anchor("#get-started")}>
+              Get started
             </a>
             <button
               ref={triggerRef}
@@ -173,7 +173,7 @@ export function LandingNav({ home = true }: { home?: boolean }) {
           <div className="gw-drawer__top">
             <Link href="/" className="gw-brand" onClick={close}>
               <Mark size={24} />
-              <span className="gw-brand__name">grapheway</span>
+              <span className="gw-brand__name">Grapheway</span>
               <span className="gw-sr-only"> home</span>
             </Link>
             <button

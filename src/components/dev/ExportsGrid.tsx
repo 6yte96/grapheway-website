@@ -24,9 +24,6 @@ export function ExportsGrid() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">/</span> one package, six subpath exports
-            </p>
             <h2 className="dev-h2" id="exports-title">
               Everything you need, zero bloat.
             </h2>

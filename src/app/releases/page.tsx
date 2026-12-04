@@ -18,7 +18,6 @@ export default function ReleasesPage() {
     <section className="gw-sub gw-releases-page">
       <div className="gw-wrap">
         <header className="gw-sub__hero gw-sub__hero--wide">
-          <span className="gw-kicker">Release notes</span>
           <h1 className="gw-sub__title">
             What changed, <em>newest first</em>
           </h1>

@@ -2,6 +2,8 @@ import "./globals.css";
 import "./landing.css";
 import "./landing-dev.css";
 import "./subpage.css";
+import "./theme-unified.css";
+import "./tailwind.css";
 import { landingFontVars } from "@/lib/landing-fonts";
 import { PROJECT_CONFIG } from "@/config";
 import { SiteChrome } from "@/components/SiteChrome";
@@ -28,7 +30,7 @@ export const metadata = {
     url: PROJECT_CONFIG.meta.url,
     siteName: PROJECT_CONFIG.brand.name,
     type: "website",
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Grapheway, your site opens its own door to AI agents" }],
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "Grapheway, turn your site into a live graph for AI agents" }],
   },
   twitter: {
     card: "summary_large_image",

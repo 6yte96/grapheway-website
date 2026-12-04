@@ -9,7 +9,6 @@ import {
   DiscoveryIcon,
   FileTextIcon,
   GlobeIcon,
-  LayersIcon,
   NodesIcon,
   ServerIcon,
 } from "./icons";
@@ -32,9 +31,6 @@ export function Architecture() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">02</span> / protocol surface
-            </p>
             <h2 className="dev-h2" id="endpoints-title">
               One config.{" "}
               <br />
@@ -115,14 +111,11 @@ export function Architecture() {
         </div>
 
         <div className="dev-arch__foot">
-          <span className="dev-arch__foot-label">
-            <LayersIcon size={13} />
-            plus optional
-          </span>
           <p>
-            <code>grapheway/compat</code> adds <code>llms.txt</code>,{" "}
-            <code>robots.txt</code> and <code>sitemap.xml</code> from the same
-            config. Mount it only when you want the legacy files.
+            <strong>Optional.</strong> <code>grapheway/compat</code> adds{" "}
+            <code>llms.txt</code>, <code>robots.txt</code> and{" "}
+            <code>sitemap.xml</code> from the same config. Mount it only when you
+            want the legacy files.
           </p>
           <a href="#protocol" className="dev-textlink">
             See the compat module
@@ -136,9 +129,6 @@ export function Architecture() {
               <Icon size={18} />
             </span>
             <div>
-              <span className="dev-label">
-                {surface.method} {surface.route}
-              </span>
               <h3>{surface.title}</h3>
               <p>{surface.blurb}</p>
             </div>

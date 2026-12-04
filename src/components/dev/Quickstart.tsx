@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { QUICKSTART } from "./data";
 import { DevCopy } from "./DevCopy";
-import { ExternalIcon, TerminalIcon } from "./icons";
+import { ExternalIcon } from "./icons";
 import { useTabKeys } from "./useTabKeys";
 
 type TabId = "owner" | "agent";
@@ -36,10 +36,6 @@ export function Quickstart() {
             </button>
           ))}
         </div>
-        <span className="dev-quickstart__hint">
-          <TerminalIcon size={13} />
-          copy, paste, run
-        </span>
       </div>
 
       <div

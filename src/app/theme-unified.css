@@ -1,0 +1,267 @@
+/* ==========================================================================
+   GRAPHEWAY / UNIFIED DARK THEME
+   Applies the landing surface's palette, typography and chrome to docs,
+   writing, readiness, adopters, releases, setup and the 404 route.
+   ========================================================================== */
+
+html:has(.gw-page),
+body:has(.gw-page),
+body.gw-landing-body,
+html.gw-landing-html {
+  background: #0a0a0c !important;
+  color-scheme: dark;
+}
+
+body.gw-landing-body {
+  color: #f5f5f7;
+}
+
+.gw-page {
+  --gw-bg: #0a0a0c;
+  --gw-bg-soft: #0c0c0f;
+  --gw-surface: #121216;
+  --gw-surface-2: #16161b;
+  --gw-ink: #f5f5f7;
+  --gw-ink-2: #d4d4d8;
+  --gw-muted: #9a9aa2;
+  --gw-faint: #868690;
+  --gw-dim: #909099;
+  --gw-line: rgba(255, 255, 255, 0.08);
+  --gw-line-2: rgba(255, 255, 255, 0.14);
+  --gw-accent: #10b981;
+  --gw-accent-ink: #04140e;
+  --gw-accent-soft: rgba(16, 185, 129, 0.1);
+  --gw-accent-line: rgba(16, 185, 129, 0.34);
+  --gw-danger: #f87171;
+  --gw-display: var(--font-landing), ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --gw-max: 1280px;
+  --gw-pad: clamp(20px, 4vw, 32px);
+  --gw-r: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Chrome
+   -------------------------------------------------------------------------- */
+
+.gw-page .gw-nav {
+  background: rgba(10, 10, 12, 0.72);
+  border-bottom: 1px solid transparent;
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+
+.gw-page .gw-nav.is-scrolled {
+  background: rgba(10, 10, 12, 0.92);
+  border-bottom-color: var(--gw-line);
+}
+
+.gw-page .gw-nav__link {
+  color: var(--gw-muted);
+  font-size: 12.5px;
+  font-weight: 450;
+}
+
+.gw-page .gw-nav__link:hover {
+  color: var(--gw-ink);
+}
+
+.gw-page .gw-brand__name {
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+.gw-page .gw-brand__beta {
+  border-color: var(--gw-accent-line);
+  color: var(--gw-accent);
+}
+
+.gw-page .gw-nav__github {
+  font-size: 11.5px;
+}
+
+.gw-page .gw-btn {
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-family: var(--gw-sans);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: none;
+}
+
+.gw-page .gw-btn--accent:hover,
+.gw-page .gw-copy--accent:hover {
+  background: #34d399;
+  border-color: #34d399;
+  color: var(--gw-accent-ink);
+}
+
+.gw-page .gw-nav__install {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 12px;
+}
+
+.gw-page .gw-copy {
+  border-radius: 8px;
+  font-family: var(--gw-mono);
+  font-size: 10.5px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.gw-page .gw-copy:hover {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gw-ink);
+}
+
+.gw-page .gw-menu-btn,
+.gw-page .gw-drawer__close {
+  border-radius: 8px;
+}
+
+.gw-page .gw-drawer__index {
+  display: none;
+}
+
+.gw-page .gw-drawer__foot > .gw-label {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Editorial metadata
+   -------------------------------------------------------------------------- */
+
+.gw-page .gw-kicker {
+  display: none !important;
+}
+
+.gw-page .gw-sub__title,
+.gw-page .gw-docs__title {
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.gw-page .gw-sub__title em,
+.gw-page .gw-docs__title em {
+  color: var(--gw-accent);
+  font-family: var(--gw-sans);
+  font-size: 1em;
+  font-style: normal;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+}
+
+.gw-page .gw-sub__stat-value {
+  font-family: var(--gw-mono);
+  font-size: clamp(2.4rem, 3.4vw, 3.4rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.gw-page .gw-sub__stat-value.gw-sub__stat-value--text {
+  font-family: var(--gw-sans);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+}
+
+.gw-page .gw-report__score strong {
+  font-family: var(--gw-mono);
+  font-size: clamp(3rem, 4.2vw, 4.2rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+}
+
+.gw-page .gw-docs {
+  max-width: 1280px;
+}
+
+.gw-page .gw-sub,
+.gw-page .gw-article,
+.gw-page .gw-docs {
+  padding-top: clamp(40px, 5vw, 64px);
+}
+
+.gw-page .gw-docs__toc {
+  top: 88px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.gw-page .gw-footer {
+  padding: 64px 0 24px;
+}
+
+.gw-page .gw-footer__top {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 2.1fr);
+  gap: clamp(32px, 6vw, 72px);
+}
+
+.gw-page .gw-footer__brand p {
+  max-width: 36ch;
+  font-size: 11.5px;
+  line-height: 1.6;
+}
+
+.gw-page .gw-footer__version {
+  font-size: 8.5px;
+}
+
+.gw-page .gw-footer__columns {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.gw-page .gw-footer__col h3 {
+  margin-bottom: 12px;
+  color: var(--gw-faint);
+  font-size: 8.5px;
+}
+
+.gw-page .gw-footer__col a {
+  min-height: 26px;
+  font-size: 11.5px;
+}
+
+.gw-page .gw-footer__bottom {
+  margin-top: 44px;
+  padding-top: 18px;
+  font-size: 8.5px;
+}
+
+.gw-page .gw-footer__meta a {
+  min-height: 26px;
+  font-size: 8.5px;
+}
+
+@media (max-width: 1100px) {
+  .gw-page .gw-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1000px) {
+  .gw-page .gw-footer__top {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .gw-page .gw-footer__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .gw-page .gw-footer__columns {
+    grid-template-columns: 1fr;
+  }
+}

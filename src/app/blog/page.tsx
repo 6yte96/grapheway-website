@@ -43,7 +43,6 @@ export default function BlogIndex() {
         />
 
         <header className="gw-sub__hero">
-          <span className="gw-kicker">Writing</span>
           <h1 className="gw-sub__title">
             Notes on the <em>agentic</em> web
           </h1>

@@ -98,7 +98,6 @@ export default function DocsPage() {
       />
 
       <header className="gw-docs__hero">
-        <span className="gw-kicker">Documentation</span>
         <h1 className="gw-docs__title">
           Make any website readable <em>by agents.</em>
         </h1>

@@ -7,9 +7,6 @@ export function FAQ() {
       <div className="dev-wrap">
         <div className="dev-faq">
           <div className="dev-faq__aside">
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">/</span> technical faq
-            </p>
             <h2 className="dev-h2" id="faq-title">
               The questions{" "}
               <br />

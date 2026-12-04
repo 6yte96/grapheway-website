@@ -22,16 +22,16 @@ export const site = {
 };
 
 export const navLinks = [
-  { label: "How it works", href: "#how" },
-  { label: "Surface", href: "#surface" },
-  { label: "Agents", href: "#agents" },
+  { label: "Protocol", href: "#protocol" },
+  { label: "Endpoints", href: "#endpoints" },
+  { label: "Probe", href: "#probe" },
   { label: "Docs", href: "/docs" },
-  { label: "Release notes", href: "/releases/" },
+  { label: "Compare", href: "#compare" },
 ];
 
 export const hero = {
   titleLead: "Every website,",
-  titleAccent: "an open door",
+  titleAccent: "a live graph",
   lede:
     "Grapheway turns any site into a live knowledge graph and MCP server. Agents can search it, read it, and act on it. No scraping, no account, no API key.",
   command: "npx grapheway init",
@@ -359,33 +359,60 @@ export const close = {
 };
 
 export const footer = {
-  tagline: "The open door for AI agents.",
+  tagline:
+    "An open protocol and zero-dependency toolkit for agent-readable websites.",
   columns: [
     {
       title: "Product",
       links: [
-        { label: "How it works", href: "#how" },
-        { label: "Surface", href: "#surface" },
-        { label: "Agent setup", href: "/setup" },
-        { label: "Docs", href: "/docs" },
+        { label: "Protocol", href: "#protocol" },
+        { label: "Endpoints", href: "#endpoints" },
+        { label: "Probe", href: "#probe" },
+        { label: "Compare", href: "#compare" },
+        { label: "Get started", href: "#get-started" },
       ],
     },
     {
-      title: "Project",
+      title: "Resources",
       links: [
-        { label: "GitHub", href: repo, external: true },
-        { label: "npm", href: site.npm, external: true },
-        { label: "Changelog", href: `${repo}/blob/main/CHANGELOG.md`, external: true },
-        { label: "White paper", href: `${repo}/blob/main/docs/whitepaper.md`, external: true },
+        { label: "Docs", href: "/docs/" },
+        { label: "Agent setup", href: "/setup/" },
+        { label: "Readiness index", href: "/readiness/" },
+        { label: "Adoption index", href: "/adopters/" },
+        { label: "Releases", href: "/releases/" },
+        { label: "Writing", href: "/blog/" },
       ],
     },
     {
-      title: "Index",
+      title: "Package",
       links: [
-        { label: "Live index", href: "/adopters" },
-        { label: "Readiness", href: "/readiness" },
-        { label: "Releases", href: "/releases" },
-        { label: "Writing", href: "/blog" },
+        { label: "npm: grapheway", href: site.npm, external: true },
+        { label: "github.com/6yte96/grapheway", href: repo, external: true },
+        {
+          label: "6yte96.github.io/grapheway",
+          href: "https://6yte96.github.io/grapheway/",
+          external: true,
+        },
+        { label: "version.json", href: "/version.json" },
+        { label: "CHANGELOG", href: `${repo}/blob/main/CHANGELOG.md`, external: true },
+      ],
+    },
+    {
+      title: "Trust",
+      links: [
+        { label: "Security policy", href: `${repo}/blob/main/SECURITY.md`, external: true },
+        {
+          label: "MCP Registry",
+          href: "https://registry.modelcontextprotocol.io/?q=grapheway",
+          external: true,
+        },
+        {
+          label: "White paper",
+          href: `${repo}/blob/main/docs/whitepaper.md`,
+          external: true,
+        },
+        { label: "GitHub issues", href: `${repo}/issues`, external: true },
+        { label: "License, GPL-3.0", href: `${repo}/blob/main/LICENSE`, external: true },
       ],
     },
   ],

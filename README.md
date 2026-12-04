@@ -5,10 +5,11 @@ developer-focused landing page, docs, the Agent Readiness Index, the adoption
 index, releases and the blog. Built with Next.js 15 App Router, React 19,
 TypeScript and a static export.
 
-The landing page is a console-grade dark surface in
-[`src/components/dev/`](./src/components/dev) with its own stylesheet,
-[`src/app/landing-dev.css`](./src/app/landing-dev.css). The docs, blog, indexes,
-setup and release pages keep the existing editorial shell.
+The whole site uses the same console-grade dark theme. The landing surface
+lives in [`src/components/dev/`](./src/components/dev); the shared header,
+footer and page shell are in [`src/components/site/`](./src/components/site)
+and are built with Tailwind CSS. [`src/app/theme-unified.css`](./src/app/theme-unified.css)
+carries the shared tokens and content-page overrides.
 
 This repository contains the website only. It is not the grapheway runtime, the
 CLI or the MCP server. Those live in [6yte96/grapheway](https://github.com/6yte96/grapheway).
@@ -51,9 +52,12 @@ root-relative. Canonical and Open Graph URLs use the production domain.
 | Source | What it drives |
 |--------|----------------|
 | [`src/components/dev/`](./src/components/dev) | Landing page copy, demo graph, protocol tabs and interactive console |
-| [`src/app/landing-dev.css`](./src/app/landing-dev.css) | Landing page tokens, layout and all six interactive states |
+| [`src/app/landing-dev.css`](./src/app/landing-dev.css) | Landing page layout and all six interactive states |
+| [`src/app/theme-unified.css`](./src/app/theme-unified.css) | Shared dark tokens and typography for docs, blog, indexes, releases and setup |
+| [`src/app/tailwind.css`](./src/app/tailwind.css) | Tailwind base and shared site-chrome rules |
+| [`tailwind.config.ts`](./tailwind.config.ts) | Tailwind theme tokens for the site chrome |
+| [`src/components/site/`](./src/components/site) | Tailwind header, footer and page shell used by every route |
 | [`project.config.ts`](./project.config.ts) | Site metadata, shared config and subpage copy (version imported from `release.json`) |
-| [`src/components/landing/`](./src/components/landing) | Editorial shell used by docs, blog, setup and the indexes |
 | [`content/articles/`](./content/articles) | Blog article Markdown, rendered at build time |
 | [`src/data/articles.json`](./src/data/articles.json) | Blog slugs, titles, dates and source files |
 | [`src/data/release.json`](./src/data/release.json) | The single version source for the site |

@@ -11,15 +11,10 @@ export function Hero() {
       <div className="dev-hero__grid-bg" aria-hidden="true" />
       <div className="dev-wrap">
         <div className="dev-hero__head">
-          <p className="dev-eyebrow dev-eyebrow--hero">
-            <span className="dev-eyebrow__slash">/</span>
-            open protocol for agent-ready websites
-          </p>
-
           <h1 className="dev-h1" id="hero-title">
-            <span>Your site</span>{" "}
+            <span>Turn your site</span>{" "}
             <span>
-              opens its own <em>door</em>.
+              into a <em>live graph</em>.
             </span>
           </h1>
         </div>
@@ -56,20 +51,11 @@ export function Hero() {
         </div>
 
         <div className="dev-hero__console">
-          <div className="dev-hero__console-caption">
-            <span className="dev-label">
-              <span className="dev-dot dev-dot--accent" aria-hidden="true" />
-              live agent surface
-            </span>
-            <span className="dev-hero__console-note">
-              A working preview. Click through the inspector.
-            </span>
-          </div>
           <ConsolePreview />
         </div>
 
         <div className="dev-ecosystem" aria-label="Works with">
-          <span className="dev-ecosystem__label">Works with</span>
+          <span className="dev-ecosystem__label">Runs where you already deploy.</span>
           <ul className="dev-ecosystem__list">
             {ECOSYSTEM.map((item) => (
               <li key={item.label}>

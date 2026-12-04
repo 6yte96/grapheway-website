@@ -69,7 +69,6 @@ export default async function ReadinessReport({
 
         <header className="gw-sub__hero">
           <div className="gw-sub__hero-top">
-            <span className="gw-kicker">Agent readiness report</span>
             <span className="gw-sub__live">
               <span className="gw-sub__live-dot" aria-hidden="true" />
               Public audit

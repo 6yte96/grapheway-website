@@ -8,13 +8,10 @@ export function GetStarted() {
       <div className="dev-wrap">
         <div className="dev-section__head dev-section__head--wide">
           <div>
-            <p className="dev-eyebrow">
-              <span className="dev-eyebrow__slash">/</span> get started
-            </p>
             <h2 className="dev-h2" id="get-started-title">
               Three steps.{" "}
               <br />
-              One open door.
+              One live graph.
             </h2>
           </div>
           <p className="dev-body dev-section__lede">
@@ -94,7 +91,7 @@ export function GetStarted() {
             <span />
           </div>
           <div>
-            <h3>Your site already knows its map. Publish it.</h3>
+            <h3>Your site already knows its structure. Publish it.</h3>
             <p>
               One config file, one handler, one open surface for every agent that
               speaks HTTP or MCP.

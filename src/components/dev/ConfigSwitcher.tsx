@@ -125,9 +125,6 @@ export function ConfigSwitcher() {
       <div className="dev-wrap">
         <div className="dev-split">
       <div className="dev-split__copy">
-        <p className="dev-eyebrow">
-          <span className="dev-eyebrow__slash">01</span> / knowledge graph
-        </p>
         <h2 className="dev-h2" id="protocol-title">
           Pages become nodes.{" "}
           <br />

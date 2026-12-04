@@ -74,7 +74,6 @@ export default async function Release040Page() {
         </Link>
 
         <header className="gw-article__head gw-release-head">
-          <span className="gw-kicker">Release notes</span>
           <h1 className="gw-article__title gw-release-head__title">
             0.4.0: open the graph, budget the host
           </h1>

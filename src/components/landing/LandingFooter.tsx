@@ -14,7 +14,7 @@ export function LandingFooter({ home = true }: { home?: boolean }) {
           <div className="gw-footer__brand">
             <Link href="/" className="gw-brand">
               <Mark size={24} />
-              <span className="gw-brand__name">grapheway</span>
+              <span className="gw-brand__name">Grapheway</span>
               <span className="gw-sr-only"> home</span>
             </Link>
             <p>{footer.tagline}</p>
@@ -58,12 +58,13 @@ export function LandingFooter({ home = true }: { home?: boolean }) {
 
         <div className="gw-footer__bottom">
           <p>
-            &copy; {year} grapheway contributors. {site.license} License.
+            &copy; {year} Grapheway contributors. GPL-3.0 License.
           </p>
           <div className="gw-footer__meta">
-            <a href={`/llms.txt`}>llms.txt</a>
-            <a href={`/agents.json`}>agents.json</a>
             <a href={`/version.json`}>version.json</a>
+            <a href={`/llms.txt`}>llms.txt</a>
+            <a href={`/robots.txt`}>robots.txt</a>
+            <a href={`/sitemap.xml`}>sitemap.xml</a>
             <a href={site.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>

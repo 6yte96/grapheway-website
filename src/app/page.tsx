@@ -3,8 +3,6 @@ import { ActionsShowcase } from "@/components/dev/ActionsShowcase";
 import { Architecture } from "@/components/dev/Architecture";
 import { CompareTable } from "@/components/dev/CompareTable";
 import { ConfigSwitcher } from "@/components/dev/ConfigSwitcher";
-import { DevFooter } from "@/components/dev/DevFooter";
-import { DevHeader } from "@/components/dev/DevHeader";
 import { ExportsGrid } from "@/components/dev/ExportsGrid";
 import { FAQ } from "@/components/dev/FAQ";
 import { GetStarted } from "@/components/dev/GetStarted";
@@ -16,6 +14,8 @@ import { Traversal } from "@/components/dev/Traversal";
 import { UseCases } from "@/components/dev/UseCases";
 import { FAQS, GETTING_STARTED, SITE } from "@/components/dev/data";
 import { pageMetadata } from "@/lib/seo";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
 
 export const metadata: Metadata = pageMetadata({
   title: "Grapheway: live knowledge graph and MCP for any website",
@@ -23,7 +23,7 @@ export const metadata: Metadata = pageMetadata({
     "Turn any website into a live, typed knowledge graph and a native MCP endpoint. Agents discover, traverse, search and act on your content. Zero dependencies, no scraping, no fees.",
   path: "/",
   imageAlt:
-    "Grapheway, an open protocol for AI agents to read websites as a live knowledge graph",
+    "Grapheway, turn your site into a live graph for AI agents",
 });
 
 const faqJsonLd = {
@@ -58,7 +58,7 @@ const howToJsonLd = {
 export default function LandingPage() {
   return (
     <div className="gw-dev">
-      <DevHeader />
+      <SiteHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
         <ProofBand />
@@ -74,7 +74,7 @@ export default function LandingPage() {
         <GetStarted />
         <FAQ />
       </main>
-      <DevFooter />
+      <SiteFooter />
 
       <script
         type="application/ld+json"

@@ -64,3 +64,12 @@ PY
 T6b walks every internal `/releases…` href in the detail and list pages and
 opens the matching exported `index.html`; it passes. The row link no longer
 costs a `308`. The separate P3 `agent-trailing-slash-404.md` remains open.
+
+## Correction (step 17, DevOps)
+
+The 308 direction assumed here is the opposite of the live host. On Vercel,
+`/releases/0.4.0/` is the side that returns `308`, and `/releases/0.4.0` is the
+`200` that serves the page, because the dotted final segment is read as a file
+name. The row link now points at a URL that redirects, which is correct only
+until the URL form is fixed. Superseded by the P1
+`release-url-trailing-slash-308.md`; no code change reverted.

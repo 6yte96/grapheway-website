@@ -12,6 +12,12 @@ One ticket per problem under `bugs/`. P0 and P1 block release.
 
 ## Open
 
+- [P1: the canonical `/releases/0.4.0/` URL redirects to the slashless
+  form](bugs/release-url-trailing-slash-308.md): Vercel reads the dotted version
+  segment as a file extension, so the canonical tag, OG URL, sitemap entry and
+  list link all point at a `308`. The page content, version surfaces and truth
+  checks pass; the fix needs a `vercel.json` routing rule or a URL-form decision
+  by SEO Engineer.
 - [P2: the landing test count is the 0.3.0
   figure](bugs/landing-test-count-stale.md): the stats block renders `170`
   passing tests next to the v0.4.0 verification line, while the changelog
@@ -39,6 +45,7 @@ One ticket per problem under `bugs/`. P0 and P1 block release.
 - [P3: the releases list link drops the trailing
   slash](bugs/release-list-trailing-slash-link.md): the row linked to
   `/releases/0.4.0` while the canonical, sitemap and export use
-  `/releases/0.4.0/`. Fixed in step 15, verified in step 16.
+  `/releases/0.4.0/`. Fixed in step 15, verified in step 16. Step 17 found the
+  live redirect runs the other way; superseded by the P1 above.
 
 ## Won't fix

@@ -69,7 +69,17 @@ latest one.
     every version surface at 0.4.0, passed `LIVE_TRUTH` T12, closed the P1 and
     the list-slash P3, and filed a P2 for the stale landing test count. Verdict
     SHIP. Next: DevOps Engineer.
+17. [Step 17](handoffs/step17.md): deployed the 0.4.0 release page and the site
+    version to production as `06981ae` (`dpl_4U9gU3pRHTvDBYf3oxiSWnevikKX`).
+    Detail, list, 41-URL sitemap, four version surfaces, analytics and
+    `LIVE_TRUTH` 16/16 pass; the canonical `/releases/0.4.0/` URL returns 308 to
+    the slashless form, so the step is blocked on a URL-form decision and a
+    `vercel.json` routing change. Next: SEO Engineer.
 
 ## Blocked
+
+- Step 17 is deployed but not shippable-ready: the canonical `/releases/0.4.0/`
+  URL returns `308`. Hold with [SEO Engineer](handoffs/step17.md) on the release
+  URL form.
 
 ## Decisions needed

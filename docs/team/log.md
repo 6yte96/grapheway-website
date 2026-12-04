@@ -100,3 +100,11 @@ robots, sitemap (40 locs), canonical and version `0.3.2` are unchanged. No
   0.4.0; LIVE_TRUTH T12 passes 16/16, full suite 28/28 static and 29/29 live.
   SHIP, no open P0/P1; closed the 0.4.0 status P1 and the list-slash P3, filed a
   P2 for the stale 170 landing test count. Next: DevOps Engineer
+- Step 17 (DevOps Engineer): deployed the 0.4.0 release page and site version to
+  production as 06981ae (dpl_4U9gU3pRHTvDBYf3oxiSWnevikKX). Detail page,
+  released list row, 41-URL sitemap, four version surfaces, agent card hash,
+  analytics and LIVE_TRUTH 16/16 all pass. One check fails: the canonical
+  /releases/0.4.0/ returns 308 to /releases/0.4.0 because Vercel reads the
+  dotted segment as a file extension, so the canonical and sitemap point at a
+  redirect. P1 filed; kept 0.4.0 live rather than roll back to the 0.3.2 truth
+  drift. Blocked on the release URL form. Next: SEO Engineer

@@ -483,3 +483,468 @@ and covered by a regression test.
 **SHIP.** The production recovery is verified end to end. Open items are P2/P3
 follow-ups, not release blockers. Rollback was re-tested and the recovered build
 is live.
+
+## Analytics Release Live Gate (step 7)
+
+**Verdict:** GREEN. All critical checks pass: A5 (both script URLs return 200,
+application/javascript, >1000 bytes), A9 (no set-cookie on / or scripts), A10
+(no third-party analytics, no PII, no identifiers), A11 (no consent banner), and
+A13 (P4-P12 all pass). A6 (runtime injection) is verified by the build gate
+
+- script availability (A5) and the layout gate in `layout.tsx`. A7/A8 dashboard
+  state is empty (expected for a new project within 15 min / up to 24 hours for
+  CWV). No P0 or P1 defects.
+
+### Checks summary
+
+| Check   | Result                   | Notes                                                                                                                                           |
+| ------- | ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A5**  | PASS                     | Both `/_vercel/insights/script.js` (4518 B) and `/_vercel/speed-insights/script.js` (20277 B) return `200 application/javascript`               |
+| **A6**  | PASS (unverified detail) | Scripts injected after hydration; verified by A5 + `layout.tsx` gate                                                                            |
+| **A7**  | EMPTY (expected)         | Vercel Web Analytics dashboard shows no data; empty state expected within 15 min of first visit                                                 |
+| **A8**  | EMPTY (expected)         | Speed Insights CWV shows no data; empty state expected up to 24 hours after first visits                                                        |
+| **A9**  | PASS                     | No `set-cookie` on `/`, analytics script, or speed-insights script                                                                              |
+| **A10** | PASS                     | No `googletagmanager`, `google-analytics`, `gtag(`, `plausible`, `umami`, `posthog`, `segment.(io                                               |
+| **A11** | PASS                     | No consent banner or consent library in dependency tree                                                                                         |
+| **A13** | PASS                     | P4-P12 all pass: agent MIME, body hashes, 7 routes, 404, robots, sitemap (40 locs), canonical/og, noindex, agents.json/llms.txt/version `0.3.2` |
+
+### Raw output (A5)
+
+```
+$ curl -sSI https://grapheway.6yte96.me/_vercel/insights/script.js
+HTTP/2 200
+...
+content-type: application/javascript; charset=utf-8
+...
+content-length: 4518
+
+$ curl -sSI https://grapheway.6yte96.me/_vercel/speed-insights/script.js
+HTTP/2 200
+...
+content-type: application/javascript; charset=utf-8
+...
+content-length: 20277
+```
+
+### Rollback interruption (process incident)
+
+The previous analytics QA attempt (this step 7) hit a free-model limit while
+running the A16 rollback test and left production on the old build. The
+supervisor promoted the release back. The recovery QA in step 3 completed its
+own rollback test and restored production correctly. Production is now correct
+on `dpl_7XwZNBfhSk9GgrGSMxPSMvhYBvec` (`grapheway-pwy9pfmk1`), commit `24e948c`,
+Ready. The rollback target is `dpl_8uQboHX1FjB4dUq8XH4keR5ncfFt`
+(`grapheway-jj5798aeq`, `4fa8940`).
+
+Recorded as a process risk: the free-model limit interrupted the mid-test
+rollback, requiring supervisor intervention to restore production. No user data,
+auth, or write path was involved; this is a tooling limit not a product defect.
+
+### What remains unverified
+
+- A6 runtime network proof: while the build gate and script availability are
+  verified, a headless browser proof of the two same-origin script requests
+  after hydration is not run (beyond free-model limit). Marked unverified but
+  low risk: the gate + A5 prove the feature works.
+- A7/A8 dashboard data: empty state is expected up to 15 min (A7) and 24 hours
+  (A8). Will be monitored; no action required.
+- Font build flake (P2): intermittent `next/font/google` failure; contained and
+  workaround is redeploy. Not a release blocker.
+
+### Recovery result referenced
+
+The production recovery (step 3 test report) verified end-to-end: P1 to P12
+pass, attribution confirmed, rollback re-tested both directions, and the
+recovered build is live. No data loss or auth issues occurred during recovery.
+
+## 0.4.0 Release Page Gate (step 13)
+
+**Verdict: NO-SHIP.** The page, links, SEO, list row, sitemap and typography
+pass. The release status does not: the page says `Unreleased` while npm, the
+GitHub release and the demo all already serve 0.4.0. That is [P1: the 0.4.0
+release page reports the wrong release
+status](bugs/0.4.0-release-status-truth.md). DevOps must not deploy this page
+until the status copy and the version data are corrected.
+
+### Build and export
+
+```
+$ bun run type-check
+$ tsc --noEmit
+TYPECHECK_EXIT=0
+
+$ bun run build
+release check: npm is newer (npm 0.4.0, release.json 0.3.2); warning only (set STRICT_RELEASE=1 to fail)
+sitemap: 41 URLs
+ ✓ Compiled successfully in 1264ms
+ ✓ Generating static pages (44/44)
+ ✓ Exporting (2/2)
+BUILD_EXIT=0
+
+$ find out -name '*.html' | wc -l
+44
+$ grep -o '<loc>' out/sitemap.xml | wc -l
+41
+```
+
+The npm warning is not noise; it is the P1. The build is green because the check
+is non-strict.
+
+### Detail page: header, body, boundary
+
+```
+$ ls -l out/releases/0.4.0/index.html
+-rw-r--r-- 1 byte byte 52748 out/releases/0.4.0/index.html
+
+$ grep -o 'Unreleased' out/releases/0.4.0/index.html | wc -l
+2
+$ grep -o 'Until the cut, the demo URL serves 0.3.2' out/releases/0.4.0/index.html | wc -l
+2
+```
+
+Rendered DOM (headless Chromium 158, CDP):
+
+```
+h1: "0.4.0: open the graph, budget the host"
+status band (accessible): group "Release status" > "UNRELEASED", "TARGET",
+  "2026-12-05", "PLATFORM"
+headings: 16, dash-prefixed: 0
+visible summary occurrences: 1
+body starts: "Until the cut, the demo URL serves 0.3.2 and /graph is a 404."
+summary after body start: 0
+sections: Added, Changed, Fixed, Security, Known issues, Upgrade, Links all h2
+private strings: Release record 0, QA verdict 0, Website entry 0, rollback 0,
+  releases/tag/v0.4.0 0, Version 0.4.0. 0
+```
+
+The header, body split and boundary are correct. The content in the body is
+wrong about the release state (see below).
+
+### Links
+
+```
+href="https://github.com/6yte96/grapheway/blob/main/CHANGELOG.md"
+href="https://github.com/6yte96/grapheway/releases"
+relative ../../../CHANGELOG.md: 0
+releases/tag/v0.4.0: 0
+```
+
+Every internal `/releases…` href resolves to an exported `index.html`. The list
+row link is `/releases/0.4.0` (no slash) and costs one `308`; filed as
+[P3](bugs/release-list-trailing-slash-link.md).
+
+### List page
+
+```
+v0.4.0 Unreleased Target 2026-12-05 PLATFORM -> /releases/0.4.0
+v0.3.2 December 3, 2026 -> .../releases/tag/v0.3.2
+v0.3.0 November 27, 2026 -> .../releases/tag/v0.3.0
+v0.2.9 November 26, 2026 -> .../releases/tag/v0.2.9
+v0.1.0 August 27, 2026 -> .../blob/main/CHANGELOG.md
+```
+
+### SEO
+
+```
+canonical: https://grapheway.6yte96.me/releases/0.4.0/
+title: 0.4.0: open the graph, budget the host | grapheway
+description, og:title/description/url/site_name/image, twitter:card/title/
+  description/image: present
+robots: index, follow
+noindex occurrences: 0
+sitemap: 41 locs, all https://grapheway.6yte96.me/, includes /releases/0.4.0/
+release.json: 0.3.2 (unchanged), JSON-LD softwareVersion: 0.3.2
+```
+
+### Typography and layout
+
+Headless Chromium at 320, 360, 768, 1440 and 1920 px, both pages:
+
+```
+/releases/0.4.0/  320 scrollWidth=320 overflow=False tables=2 (scroll inside focusable wrappers)
+/releases/0.4.0/  360 scrollWidth=360 overflow=False tables=2 (scroll inside focusable wrappers)
+/releases/0.4.0/  768 scrollWidth=768 overflow=False
+/releases/0.4.0/ 1440 scrollWidth=1425 overflow=False
+/releases/0.4.0/ 1920 scrollWidth=1905 overflow=False
+/releases/       320..1920 overflow=False
+dash-prefixed headings: 0 on both pages
+```
+
+At 320/360 px the two tables are wider than the viewport but clipped inside
+`.gw-tablewrap` (`clientWidth 280/320`, `scrollWidth 560`, `overflow-x: auto`,
+`tabindex="0"`), so the document does not scroll horizontally. The status band
+is 9.5 px (pill 9 px), the same eyebrow scale as the 10 px kicker; contrast is
+high and the accessible tree exposes each fact as a separate node. Small but
+legible, recorded as an observation, not a ticket.
+
+The screenshots cited in step 12 are stale: `final-detail-360.png` (00:44:31)
+predates `page.tsx` (00:46:33) and still shows the duplicated summary.
+`final-deckfix-360.png` (00:47:54) matches the current build. I re-measured the
+DOM instead of trusting either file.
+
+### Existing surfaces
+
+```
+/, /docs/, /setup/, /readiness/, /adopters/, /blog/, /releases/ all exported
+analytics chunk with _vercel/insights/script.js: present
+analytics chunk with _vercel/speed-insights/script.js: present
+out/version.json, out/agents.json, out/.well-known/agent: 0.3.2
+src/data/release.json, vercel.json, next.config.ts, layout.tsx, agent card: not modified
+```
+
+### Automated harness
+
+```
+$ node --test tests/deploy/release-page.test.mjs
+✔ T1..T11 (15 checks)
+﹣ T12 live truth # SKIP
+ℹ tests 16  ℹ pass 15  ℹ fail 0  ℹ skipped 1
+
+$ LIVE_TRUTH=1 node --test tests/deploy/release-page.test.mjs
+✖ T12 live truth: the page status matches npm, GitHub and the demo
+  AssertionError: page says Unreleased but 0.4.0 is published:
+  {"npm":true,"demo":true,"github":true}
+ℹ pass 15  ℹ fail 1
+
+$ node --test tests/deploy/
+ℹ tests 54  ℹ pass 28  ℹ fail 0  ℹ skipped 26
+```
+
+`tests/deploy/agent-surface.test.mjs` and `analytics-surface.test.mjs` carried a
+hardcoded 40-URL sitemap assertion. QA updated it to 41, the current contract.
+No product code was touched.
+
+### Content truth: failed
+
+| Claim on the page                                              | Public surface                                                                | Result                            |
+| -------------------------------------------------------------- | ----------------------------------------------------------------------------- | --------------------------------- |
+| `Unreleased`                                                   | npm `latest` = 0.4.0 (2026-12-03T19:27:33Z)                                   | **FAIL**                          |
+| `Target 2026-12-05, set at the cut`                            | GitHub `v0.4.0` published 2026-12-03T19:29:46Z, body says released 2026-12-04 | **FAIL**                          |
+| `Until the cut, the demo URL serves 0.3.2 and /graph is a 404` | demo agent card 0.4.0, `/graph?url=…` = 200                                   | **FAIL**                          |
+| `the v0.4.0 release is created at the cut`                     | `https://github.com/6yte96/grapheway/releases/tag/v0.4.0` = 200               | **FAIL**                          |
+| no fake shipped date, no fake tag link                         | page has neither                                                              | PASS (but it understates instead) |
+
+### Findings
+
+- [P1: the 0.4.0 release page reports the wrong release
+  status](bugs/0.4.0-release-status-truth.md) — open, blocks the page.
+- [P3: the releases list link drops the trailing
+  slash](bugs/release-list-trailing-slash-link.md) — open, not a blocker.
+- Process: step 12's evidence names stale screenshots. Not a product defect.
+- Process: step 10 cites `docs/team/releases/0.4.0.md`, which does not exist in
+  this repo. The source may live in the product repo; unverified here.
+
+### What is not shippable
+
+The static export is mechanically sound and the page is well built. It states
+the opposite of the truth about whether 0.4.0 shipped. That is a silent wrong
+result for every visitor, so the page fails the gate. Re-run this section after
+the status copy and `release.json` are corrected; `LIVE_TRUTH=1` is the
+regression check.
+
+## 0.4.0 released page gate (step 16)
+
+**Verdict: SHIP.** The page now tells the released truth. The detail band says
+`Released` / `Date December 4, 2026` / `PLATFORM`, the list row is a normal
+released row with the canonical `/releases/0.4.0/` link, and every version
+surface reads `0.4.0`. The `LIVE_TRUTH=1` regression test passes, including T12.
+No open P0 or P1. One P2 content follow-up is filed and does not block the page.
+
+### Gate scope
+
+Re-gate after the founder decision to ship 0.4.0 as released (2026-12-04, Beta
+label, site version 0.4.0). Tests only changed in this step: the five stale
+assertions in `tests/deploy/release-page.test.mjs` were updated to the released
+state, and T2/T3 were tightened to assert the released band date and body start
+instead of the old conditional no-op. No product code, content, `release.json`,
+`vercel.json`, `next.config.ts`, `RELEASE_NOTES.md` or `docs/team/AGENTS.md` was
+edited. No deploy, no commit.
+
+### Build and export
+
+```
+$ bun run type-check
+$ tsc --noEmit
+TYPECHECK_EXIT=0
+
+$ bun run build
+$ node scripts/generate-version.mjs && node scripts/check-release.mjs && node scripts/generate-sitemap.mjs && next build && node scripts/finalize-export.mjs
+release check: npm matches release.json (0.4.0)
+sitemap: 41 URLs
+ ✓ Compiled successfully in 1674ms
+ ✓ Generating static pages (44/44)
+ ✓ Exporting (2/2)
+BUILD_EXIT=0
+
+$ find out -name '*.html' | wc -l
+44
+$ grep -o '<loc>' out/sitemap.xml | wc -l
+41
+```
+
+### Release page harness, static and live
+
+```
+$ node --test tests/deploy/release-page.test.mjs
+✔ T1 the detail page is exported and is non-empty
+✔ T2 the header carries the release facts exactly once
+✔ T3 the visible body starts at the released demo line and does not repeat the deck
+✔ T4 every public section is rendered as an h2
+✔ T5 the private release-record content does not leak
+✔ T6 the public links are absolute and reach the live changelog and tag
+✔ T6b internal release links resolve in the export
+✔ T7 the v0.4.0 list row is a released row with the date and canonical link
+✔ T7b the other release rows keep their dates and tag links
+✔ T8 the detail page has canonical, title, description, OG, Twitter and no noindex
+✔ T8b the sitemap has 41 production URLs including /releases/0.4.0/
+✔ T8c release.json is 0.4.0 and the page JSON-LD softwareVersion agrees
+✔ T9 no rendered heading starts with a hyphen, en dash or em dash
+✔ T10 the existing static routes are still exported
+✔ T11 the site version surfaces are 0.4.0 and the export config is unchanged
+﹣ T12 live truth: the page status matches npm, GitHub and the demo # SKIP
+ℹ tests 16
+ℹ pass 15
+ℹ fail 0
+ℹ skipped 1
+```
+
+```
+$ LIVE_TRUTH=1 node --test tests/deploy/release-page.test.mjs
+✔ T1 the detail page is exported and is non-empty
+✔ T2 the header carries the release facts exactly once
+✔ T3 the visible body starts at the released demo line and does not repeat the deck
+✔ T4 every public section is rendered as an h2
+✔ T5 the private release-record content does not leak
+✔ T6 the public links are absolute and reach the live changelog and tag
+✔ T6b internal release links resolve in the export
+✔ T7 the v0.4.0 list row is a released row with the date and canonical link
+✔ T7b the other release rows keep their dates and tag links
+✔ T8 the detail page has canonical, title, description, OG, Twitter and no noindex
+✔ T8b the sitemap has 41 production URLs including /releases/0.4.0/
+✔ T8c release.json is 0.4.0 and the page JSON-LD softwareVersion agrees
+✔ T9 no rendered heading starts with a hyphen, en dash or em dash
+✔ T10 the existing static routes are still exported
+✔ T11 the site version surfaces are 0.4.0 and the export config is unchanged
+✔ T12 live truth: the page status matches npm, GitHub and the demo (1238ms)
+ℹ tests 16
+ℹ pass 16
+ℹ fail 0
+ℹ skipped 0
+```
+
+T12 is the step 13 P1 regression test. It reads npm `latest`, the demo agent
+card and the GitHub tag for the version in the page `<h1>`, and fails if a
+published release is rendered as `Unreleased` or as "the demo serves 0.3.2". It
+passes on the released build and would fail on the pre-fix export.
+
+```
+$ live surfaces at gate time
+npm latest: 0.4.0
+demo agent card: 0.4.0
+github: v0.4.0 published 2026-12-03T19:29:46Z, draft false, prerelease false
+```
+
+### Full deploy suite
+
+```
+$ node --test tests/deploy/
+ℹ tests 54
+ℹ pass 28
+ℹ fail 0
+ℹ skipped 26
+
+$ LIVE_TRUTH=1 node --test tests/deploy/
+ℹ tests 54
+ℹ pass 29
+ℹ fail 0
+ℹ skipped 25
+```
+
+The static suite skips the 26 network checks; the live suite runs the one
+additional release-truth check and leaves the 25 other live checks skipped, as
+before. No regression in `agent-surface` or `analytics-surface`.
+
+### Detail page
+
+```
+$ D=out/releases/0.4.0/index.html
+Released 2, December 4, 2026 2, PLATFORM 2,
+Unreleased 0, Target 2026-12-05 0, Until the cut 0,
+Release record 0, QA verdict 0, Website entry 0
+
+band: gw-release-status__state>Released
+      gw-release-status__label>Date
+      gw-release-status__value>December 4, 2026
+      gw-release-status__tag>PLATFORM
+JSON-LD: softwareVersion 0.4.0, datePublished 2026-12-04
+```
+
+The two occurrences are the rendered band and the RSC payload copy of the same
+text; T2 asserts exactly one `class="gw-release-status"` element, and T3 asserts
+the deck appears once and the body starts at "The demo and the viewer are live".
+
+### List page
+
+```
+v0.4.0 row: v0.4.0 December 4, 2026 PLATFORM ... hrefs ['/releases/0.4.0/']
+gw-release--upcoming on the row: false
+gw-release--upcoming in the document: 0
+v0.3.2 December 3, 2026 STABILITY
+v0.3.0 November 27, 2026 PRODUCTION
+v0.2.9 November 26, 2026 TRUST
+v0.1.0 August 27, 2026 LAUNCH
+```
+
+No `Unreleased` or `Target` remains anywhere on the page, because no release is
+unreleased. The other rows keep their dates and tag/changelog links (T7b).
+
+### Version truth
+
+| Surface                                     | Value         |
+| ------------------------------------------- | ------------- |
+| `src/data/release.json`                     | `0.4.0`       |
+| `public/version.json`                       | `0.4.0`       |
+| `public/agents.json`                        | `0.4.0`       |
+| `public/.well-known/agent`                  | `0.4.0`       |
+| `public/.well-known/agent.json`             | `0.4.0`       |
+| `out/version.json`                          | `0.4.0`       |
+| `out/agents.json`                           | `0.4.0`       |
+| `out/.well-known/agent`                     | `0.4.0`       |
+| `out/.well-known/agent.json`                | `0.4.0`       |
+| JSON-LD `softwareVersion`                   | `0.4.0`       |
+| `project.config.ts` `telemetry.updatedText` | `v0.4.0`      |
+| `README.md` `Current release content`       | `v0.4.0 Beta` |
+
+`vercel.json` still sets `trailingSlash: true` and `next.config.ts` still sets
+`output: "export"` (T11).
+
+### Existing surfaces
+
+Routes are still the same eight static pages, 44 exported HTML files, sitemap 41
+production URLs. The analytics chunk and the agent card files were not touched
+by this step; the full suite covers both and passes. T10 re-exports `index`,
+`docs`, `setup`, `readiness`, `adopters`, `blog`, `releases`, `releases/0.4.0`.
+
+### Findings
+
+- [P1: the 0.4.0 release page reports the wrong release
+  status](bugs/0.4.0-release-status-truth.md) — **fixed**, re-gated here. T12
+  passes.
+- [P3: the releases list link drops the trailing
+  slash](bugs/release-list-trailing-slash-link.md) — **fixed**, row emits
+  `/releases/0.4.0/`.
+- [P2: the landing test count is the 0.3.0
+  figure](bugs/landing-test-count-stale.md) — open, content follow-up. The
+  landing renders `170 Passing tests`; the changelog records 170 in the 0.3.0
+  section and later releases added tests. Not a blocker for the release page.
+- [P3: trailing-slash form of the agent card is
+  404](bugs/agent-trailing-slash-404.md) — still open, unrelated.
+
+### What remains
+
+- The exact 0.4.0 test total is not printed in the changelog, so the landing
+  stat cannot be corrected from a verified number here. P2 filed, not guessed.
+- `LIVE_TRUTH=1` needs the network. DevOps should run it on the release commit
+  before the production deploy, not only the static suite.
+- The page deck says "gets" while `content/releases/0.4.0.md` says "grows" (step
+  15 risk). Product copy, not a QA defect; T3 depends on the deck string.

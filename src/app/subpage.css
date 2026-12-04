@@ -403,6 +403,30 @@
   color: var(--gw-accent);
 }
 
+.gw-release__status {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 20px;
+  padding: 0 7px;
+  border: 1px solid var(--gw-accent-line);
+  border-radius: 999px;
+  background: var(--gw-accent-soft);
+  font-family: var(--gw-mono);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--gw-accent);
+  white-space: nowrap;
+}
+
+.gw-release__target {
+  color: var(--gw-ink-2);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
 .gw-release__body h2 {
   max-width: 30ch;
   font-family: var(--gw-sans);
@@ -1207,6 +1231,197 @@
 }
 
 /* --------------------------------------------------------------------------
+   Release note detail
+   -------------------------------------------------------------------------- */
+
+/* The release surface starts headings with the word. The shared kicker rule
+   draws a horizontal dash before the eyebrow; remove it here. */
+.gw-release-note .gw-kicker::before,
+.gw-releases-page .gw-kicker::before {
+  display: none;
+}
+
+.gw-release-note .gw-kicker,
+.gw-releases-page .gw-kicker {
+  color: var(--gw-accent);
+  letter-spacing: 0.18em;
+}
+
+.gw-release-note__back {
+  margin-bottom: 4px;
+}
+
+.gw-release-head {
+  margin-top: 28px;
+  padding-bottom: clamp(26px, 3.2vw, 36px);
+}
+
+.gw-release-note .gw-release-head__title {
+  max-width: 19ch;
+  margin-top: 18px;
+  font-size: clamp(2.15rem, 4.8vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -0.05em;
+  text-wrap: balance;
+}
+
+.gw-release-note .gw-release-head__deck {
+  max-width: 60ch;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.66;
+  color: var(--gw-muted);
+  text-wrap: pretty;
+}
+
+.gw-release-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 26px;
+  margin-top: 26px;
+  font-family: var(--gw-mono);
+  font-size: 9.5px;
+  line-height: 1.5;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gw-dim);
+}
+
+.gw-release-status__state {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid var(--gw-accent-line);
+  border-radius: 999px;
+  background: var(--gw-accent-soft);
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  color: var(--gw-accent);
+  white-space: nowrap;
+}
+
+.gw-release-status__item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  white-space: nowrap;
+}
+
+.gw-release-status__label {
+  color: var(--gw-dim);
+}
+
+.gw-release-status__value {
+  color: var(--gw-ink-2);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.07em;
+}
+
+.gw-release-status__tag {
+  color: var(--gw-accent);
+  letter-spacing: 0.12em;
+}
+
+.gw-release-note .gw-article__body {
+  margin-top: clamp(34px, 4vw, 46px);
+  font-size: 16px;
+  line-height: 1.78;
+  overflow-wrap: break-word;
+}
+
+.gw-release-note .gw-article__body > * + * {
+  margin-top: 1.05em;
+}
+
+.gw-release-note .gw-article__body > p,
+.gw-release-note .gw-article__body > ul,
+.gw-release-note .gw-article__body > ol,
+.gw-release-note .gw-article__body > blockquote {
+  max-width: 68ch;
+}
+
+.gw-release-note .gw-article__body > p {
+  line-height: 1.8;
+}
+
+.gw-release-note .gw-article__body h2 {
+  max-width: 28ch;
+  margin-top: 2.6em;
+  padding-top: 0.7em;
+  border-top: 1px solid var(--gw-line);
+  font-size: clamp(1.55rem, 2.5vw, 1.9rem);
+  line-height: 1.18;
+  letter-spacing: -0.032em;
+}
+
+.gw-release-note .gw-article__body > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.gw-release-note .gw-article__body h3 {
+  max-width: 46ch;
+  margin-top: 2em;
+  margin-bottom: 0.35em;
+  font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+
+.gw-release-note .gw-article__body h2 + p,
+.gw-release-note .gw-article__body h2 + ul,
+.gw-release-note .gw-article__body h2 + ol,
+.gw-release-note .gw-article__body h2 + .gw-tablewrap,
+.gw-release-note .gw-article__body h2 + pre {
+  margin-top: 0.9em;
+}
+
+.gw-release-note .gw-article__body h3 + p,
+.gw-release-note .gw-article__body h3 + ul,
+.gw-release-note .gw-article__body h3 + ol,
+.gw-release-note .gw-article__body h3 + .gw-tablewrap,
+.gw-release-note .gw-article__body h3 + pre {
+  margin-top: 0.7em;
+}
+
+.gw-release-note .gw-article__body ul,
+.gw-release-note .gw-article__body ol {
+  padding-left: 1.4em;
+}
+
+.gw-release-note .gw-article__body li {
+  max-width: 66ch;
+}
+
+.gw-release-note .gw-article__body li + li {
+  margin-top: 0.5em;
+}
+
+.gw-release-note .gw-article__body li::marker {
+  color: var(--gw-accent);
+}
+
+.gw-release-note .gw-article__body .gw-tablewrap {
+  max-width: 100%;
+  margin-top: 1.6em;
+}
+
+.gw-release-note .gw-article__body table {
+  font-size: 13px;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+}
+
+.gw-release-note .gw-article__body pre {
+  margin-top: 1.6em;
+  border-radius: 10px;
+}
+
+/* --------------------------------------------------------------------------
    Closing call to action
    -------------------------------------------------------------------------- */
 
@@ -1452,6 +1667,14 @@
     color: var(--gw-faint);
   }
 
+  .gw-release--upcoming .gw-release__meta {
+    gap: 8px 12px;
+  }
+
+  .gw-release--upcoming .gw-release__meta span + span::before {
+    content: none;
+  }
+
   .gw-release__body h2 {
     font-size: 1.35rem;
   }
@@ -1523,6 +1746,22 @@
 
   .gw-article__body {
     font-size: 15.2px;
+  }
+
+  .gw-release-note .gw-article__body {
+    font-size: 15.6px;
+  }
+
+  .gw-release-note .gw-article__body h2 {
+    margin-top: 2.2em;
+  }
+
+  .gw-release-note .gw-article__body h3 {
+    margin-top: 1.8em;
+  }
+
+  .gw-release-status {
+    gap: 10px 18px;
   }
 
   .gw-article__body pre {

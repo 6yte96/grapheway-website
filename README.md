@@ -10,7 +10,7 @@ CLI or the MCP server. Those live in [6yte96/grapheway](https://github.com/6yte9
 
 - Production domain: `https://grapheway.6yte96.me/`
 - Preview: a Vercel preview deployment URL (no custom domain)
-- Current release content: v0.3.2 Beta
+- Current release content: v0.4.0 Beta
 
 ## Requirements
 

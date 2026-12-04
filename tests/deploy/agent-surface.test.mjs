@@ -98,10 +98,10 @@ test("S6 public/robots.txt allows crawlers and names the production sitemap", as
   assert.ok(txt.trimEnd().endsWith(`Sitemap: ${ORIGIN}/sitemap.xml`));
 });
 
-test("S7 public/sitemap.xml has 40 locs, all on the production origin", async () => {
+test("S7 public/sitemap.xml has 41 locs, all on the production origin", async () => {
   const xml = (await read("public/sitemap.xml")).toString();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 40);
+  assert.equal(locs.length, 41);
   for (const l of locs) assert.ok(l.startsWith(`${ORIGIN}/`), `non-production loc: ${l}`);
 });
 
@@ -157,11 +157,11 @@ live_("P9 robots.txt is 200 text/plain, allows, names the sitemap", async () => 
   assert.ok(txt.trimEnd().endsWith(`Sitemap: ${ORIGIN}/sitemap.xml`));
 });
 
-live_("P10 sitemap.xml is 200 and every loc is on the production origin (40)", async () => {
+live_("P10 sitemap.xml is 200 and every loc is on the production origin (41)", async () => {
   const r = await live("/sitemap.xml");
   assert.equal(r.status, 200);
   const locs = [...r.body.toString().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  assert.equal(locs.length, 40);
+  assert.equal(locs.length, 41);
   for (const l of locs) assert.ok(l.startsWith(`${ORIGIN}/`), l);
 });
 

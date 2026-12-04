@@ -12,6 +12,9 @@ Real indexing, not keyword theatre.
 
 ## Audits
 
+- [2026-12-03-analytics-release](seo/audits/2026-12-03-analytics-release.md) —
+  Analytics release SEO audit
+
 ## Issues
 
 ## Keyword maps

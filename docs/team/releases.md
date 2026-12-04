@@ -14,3 +14,7 @@ the cut.
 ## Unreleased
 
 ## Released
+
+- [2026-12-03 — analytics and recovery](releases/2026-12-03-analytics.md):
+  production recovery, Vercel Web Analytics and Speed Insights, self-hosted
+  fonts.

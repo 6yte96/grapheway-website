@@ -1,85 +1,89 @@
 ---
 type: tracker
-description: The current job, covering user, pain, outcome, constraint, non-goals, and deadline.
+description: Add the 0.4.0 unreleased release note page to the website with proper header, route, and public content boundary.
 generated:
   by: Product Designer/deepseek-v4.1-flash
-  at: 2026-12-03T18:30:00Z
+  at: 2026-12-04T10:00:00Z
 ---
 
 # Brief
 
 ## Job
 
-**Measure the live site.** Slice 2, approved by the founder. Enable Vercel Web
-Analytics and Speed Insights on the `grapheway` project, gated to the production
-build, cookieless, with no consent banner and no third-party tracker. No page,
-copy, design, route, or domain change.
+Add the 0.4.0 unreleased release note page to the website. Copy the public
+content from the internal release doc into a static detail page at
+`/releases/0.4.0/`, with a proper header (version, title, Unreleased · Target
+2026-12-05), a route using the blog's Markdown pattern, and SEO metadata. The
+page must not claim 0.4.0 is live; it must honestly serve the demo still serving
+0.3.2 until the cut. Update `src/data/releases.ts` with the minimum fields the
+page needs. Do not bump `release.json`.
 
 ## User
 
-- **Primary: the maintainer.** Today every release decision on this site is a
-  guess. There is no page-view count, no Core Web Vitals, and no baseline to
-  catch a regression from the next change. That is the user this slice serves.
-- **Secondary: the developers the site serves.** They benefit only indirectly,
-  through pages that get better because someone can see what is slow or unused.
-  They must not be tracked across sites, slowed down, or asked to consent.
-- **Explicitly not a user: the analytics vendor.** No dashboard, no custom
-  events, no funnels, no user-level reporting.
+- **Primary: the site visitor.** They land on `/releases/0.4.0/` and see a
+  honest unreleased status, version, title, target date, and summary — no fake
+  shipped date, no broken GitHub tag link. They can read the
+  Added/Changed/Fixed/Security/Known issues/Upgrade/Links sections.
+- **Secondary: the maintainer.** They need the site map and SEO to be correct,
+  and the release list to accurately reflect that 0.4.0 is unreleased with a
+  working link to the detail page.
+- **Explicitly not a user: the analytics vendor.** No tracking, no consent
+  banner.
 
 ## Pain
 
-The recovery slice proved the gap. The site served the wrong agent surface for
-hours and nobody noticed until a human ran a check, because nothing measures the
-site at all. There is no way to answer "did the docs page matter", "is the
-landing page slow on a phone", or "did that change make CLS worse". The obvious
-fix, Google Analytics, would create a cookie problem, a consent banner, and a
-third-party data flow the project does not want. The alternative, staying blind,
-means the next silent regression is found by a person, late, again.
+The website currently has only a summary entry for v0.4.0 in
+`src/data/releases.ts` and no release detail page. There is no dedicated page
+that shows the full public release note with the proper header, and the summary
+entry links to a GitHub tag that does not exist yet (404 today). Visitors cannot
+read the full release notes on the site, and the unreleased status is not
+communicated honestly on a public page.
 
 ## Outcome
 
-1. Aggregated page views per route on production, cookieless, with no user
-   identifier and no cross-site tracking.
-2. Core Web Vitals from real visitors: LCP, CLS, INP, FCP, TTFB.
-3. Zero cookies, zero consent banner, zero PII, zero third-party analytics
-   requests.
-4. Preview and local builds send nothing. Production data contains only the
-   production host.
-5. No first-paint block, no layout shift, no Core Web Vitals regression. The
-   measurement is invisible to a visitor.
-6. One green production build, with the existing rollback still valid.
+1. A public detail page at `/releases/0.4.0/` with the exact header structure:
+   version, title, "Unreleased · Target 2026-12-05", tag, and short summary — no
+   invented claims, no em dashes, no dot separators.
+2. `src/data/releases.ts` updated so v0.4.0 has a status/target field, links to
+   the detail page, and does not present a broken GitHub tag.
+3. `content/releases/0.4.0.md` created with stripped public content (no
+   frontmatter, no internal `## Release record`).
+4. SEO: detail page with title, description, canonical, OG metadata; sitemap
+   entry added.
+5. The site static export builds successfully with no broken links; all existing
+   routes unchanged.
+6. One polished flow: first-time user can complete the core job (read the 0.4.0
+   release note) without help.
 
 ## Constraint
 
-- **Static export only.** No server runtime, no new routes that need a function.
-- **Measurement only.** No new page, copy, design, route, content, or SEO
-  change.
-- **Privacy is a hard requirement.** Cookieless only. No user IDs, emails,
-  tokens, or IP storage by us. No third-party tracker. No Google Analytics, no
-  tag manager, no session replay, no heatmap.
-- **No consent banner.** Vercel Analytics is cookieless and does not require
-  one. This is a constraint, not an accident.
-- **The production build must not depend on a live third-party fetch.** The P2
-  font flake is that dependency. If the font fix ships, the rendered output must
-  be visually identical.
-- **One production build.** The founder approves the production deploy. No
-  commit and no deploy in this step.
+- **Static export only.** No server runtime, no new API routes that need a
+  function.
+- **Content boundary.** Copy only public parts: opening, Added, Changed, Fixed,
+  Security, Known issues, Upgrade, and public links. Strip YAML frontmatter and
+  the entire internal `## Release record` section. Do not invent claims, no em
+  dashes, no dot separators.
+- **No fake shipped date.** The header must show "Unreleased · Target
+  2026-12-05", not a shipped date.
+- **`release.json` stays at 0.3.2.** Do not bump.
+- **`src/data/releases.ts`** must keep the existing approved summary and points;
+  add the minimum fields the page needs (status, target, href pointing to the
+  detail page, not the GitHub tag).
+- **One project, one graph.** No cross-project links.
 
 ## Non-goals
 
-- Custom events, funnels, A/B tests, session replay, heatmaps, user-level
-  reporting, or any public stats page.
-- Google Analytics, Plausible, Umami, PostHog, Segment, or a tag manager.
-- Traffic alerting, a monitoring service, or an uptime check. Still a gap, still
-  not this slice.
-- Speed Insights Plus (paid). Free tier only.
-- Any change to `robots.txt`, `sitemap.xml`, canonical, JSON-LD, the agent
-  surface, or the trailing-slash P3.
-- A font redesign. Changing *how* fonts load is a build-determinism fix, not a
-  design change.
+- Do not build a generic `/releases/[version]/` dynamic route for all versions —
+  a single `/releases/0.4.0/` page is sufficient.
+- Do not invent new UI components or visual systems beyond what the blog's
+  Markdown pattern provides.
+- Do not ship 0.4.0 as live; it stays unreleased until the founder approves the
+  cut.
+- Do not change the blog or articles structure.
+- Do not add search or filtering to the releases list.
 
 ## Deadline
 
-**2026-12-04.** One production build. Measurement is not user-facing, so it
-never justifies holding the site or a rushed visual change. If the build cannot
-be made deterministic, the founder is told before the deploy, not after.
+**2026-12-04.** One production build of the static export with the new release
+detail page and updated list entry. If the build has broken links, stop and
+report; do not ship.

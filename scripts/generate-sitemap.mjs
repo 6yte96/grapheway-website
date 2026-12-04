@@ -96,6 +96,7 @@ const pages = [
   { path: "readiness", changefreq: "weekly", priority: "0.9" },
   { path: "adopters", changefreq: "daily", priority: "0.8" },
   { path: "releases", changefreq: "weekly", priority: "0.8" },
+  { path: "releases/0.4.0", changefreq: "monthly", priority: "0.6" },
   { path: "blog", changefreq: "weekly", priority: "0.9" },
   ...articles.map((article) => ({
     path: `blog/${article.slug}`,

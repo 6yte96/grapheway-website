@@ -1,6 +1,6 @@
 {
   "name": "Grapheway",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "url": "https://grapheway.6yte96.me/",
   "description": "Open protocol for AI agents to discover, traverse and act on website content as a live knowledge graph.",
   "capabilities": [

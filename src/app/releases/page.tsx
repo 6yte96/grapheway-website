@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default function ReleasesPage() {
   return (
-    <section className="gw-sub">
+    <section className="gw-sub gw-releases-page">
       <div className="gw-wrap">
         <header className="gw-sub__hero gw-sub__hero--wide">
           <span className="gw-kicker">Release notes</span>
@@ -43,12 +43,23 @@ export default function ReleasesPage() {
           {releases.map((release, index) => (
             <article
               key={release.version}
-              className="gw-release"
+              className={`gw-release${release.status === "unreleased" ? " gw-release--upcoming" : ""}`}
               aria-labelledby={`release-${index}`}
             >
               <div className="gw-release__meta">
                 <span className="gw-release__version">{release.version}</span>
-                <span>{release.date}</span>
+                {release.status === "unreleased" ? (
+                  <>
+                    <span className="gw-release__status">Unreleased</span>
+                    {release.target && (
+                      <span className="gw-release__target">
+                        {`Target ${release.target}`}
+                      </span>
+                    )}
+                  </>
+                ) : (
+                  <span>{release.date}</span>
+                )}
                 <span className="gw-release__tag">{release.tag}</span>
               </div>
               <div className="gw-release__body">
@@ -61,15 +72,26 @@ export default function ReleasesPage() {
                     </li>
                   ))}
                 </ul>
-                <a
-                  href={release.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="gw-textlink"
-                >
-                  Full release notes
-                  <ArrowUpRight />
-                </a>
+                {release.href.startsWith("/") ? (
+                  // Next `Link` strips the trailing slash from paths whose last
+                  // segment looks like a file extension (`0.4.0`), which would
+                  // make this link disagree with the canonical URL. A plain
+                  // anchor keeps the canonical `/releases/0.4.0/` form.
+                  <a href={release.href} className="gw-textlink">
+                    Full release notes
+                    <ArrowUpRight />
+                  </a>
+                ) : (
+                  <a
+                    href={release.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="gw-textlink"
+                  >
+                    Full release notes
+                    <ArrowUpRight />
+                  </a>
+                )}
               </div>
             </article>
           ))}

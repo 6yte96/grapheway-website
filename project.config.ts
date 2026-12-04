@@ -226,7 +226,7 @@ Use your own judgment for the environment and the project's existing conventions
   },
   telemetry: {
     label: "Registry Facts",
-    updatedText: "Verified against packages/grapheway, v0.3.2",
+    updatedText: "Verified against packages/grapheway, v0.4.0",
     stats: [
       { number: "0", label: "Runtime Dependencies" },
       { number: "14", label: "Agent Routes" },

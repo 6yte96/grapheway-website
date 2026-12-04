@@ -173,7 +173,7 @@ test("T7 the v0.4.0 list row is a released row with the date and canonical link"
   assert.ok(!text.includes("Unreleased"), `released row still says Unreleased: ${text}`);
   assert.ok(!/\bTarget\b/.test(text), `released row still shows a target: ${text}`);
   assert.ok(
-    hrefs(row).includes("/releases/0.4.0/"),
+    hrefs(row).includes("/releases/0.4.0"),
     `row link is not the canonical slash form: ${JSON.stringify(hrefs(row))}`,
   );
   assert.ok(
@@ -205,13 +205,13 @@ test("T8 the detail page has canonical, title, description, OG, Twitter and no n
   const html = await readOut(DETAIL);
   const head = html.split("</head>")[0];
   assert.ok(
-    head.includes(`<link rel="canonical" href="${ORIGIN}/releases/0.4.0/"/>`),
+    head.includes(`<link rel="canonical" href="${ORIGIN}/releases/0.4.0"/>`),
     "canonical is missing or wrong",
   );
   assert.match(head, /<title>0\.4\.0: open the graph, budget the host \| grapheway<\/title>/);
   assert.match(head, /<meta name="description" content="[^"]+"/);
   assert.match(head, /<meta property="og:title"/);
-  assert.match(head, /<meta property="og:url" content="https:\/\/grapheway\.6yte96\.me\/releases\/0\.4\.0\/"/);
+  assert.match(head, /<meta property="og:url" content="https:\/\/grapheway\.6yte96\.me\/releases\/0\.4\.0"/);
   assert.match(head, /<meta property="og:image"/);
   assert.match(head, /<meta name="twitter:card"/);
   assert.match(head, /<meta name="twitter:title"/);
@@ -219,12 +219,12 @@ test("T8 the detail page has canonical, title, description, OG, Twitter and no n
   assert.ok(!/noindex/i.test(head), "noindex leaked into the detail page");
 });
 
-test("T8b the sitemap has 41 production URLs including /releases/0.4.0/", async () => {
+test("T8b the sitemap has 41 production URLs including /releases/0.4.0", async () => {
   const xml = await readOut("sitemap.xml");
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.equal(locs.length, 41);
   for (const l of locs) assert.ok(l.startsWith(`${ORIGIN}/`), `non-production loc: ${l}`);
-  assert.ok(locs.includes(`${ORIGIN}/releases/0.4.0/`), "0.4.0 is missing from the sitemap");
+  assert.ok(locs.includes(`${ORIGIN}/releases/0.4.0`), "0.4.0 is missing from the sitemap");
 });
 
 test("T8c release.json is 0.4.0 and the page JSON-LD softwareVersion agrees", async () => {

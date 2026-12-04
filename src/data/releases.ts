@@ -31,7 +31,7 @@ export const releases: Release[] = [
       "Known issues: BUG-11 (P2, OpenAPI probes ignore `robots.txt`), BUG-12 (P3, robots wildcard rules can over-block) and BUG-17 (P3, the Worker `get_page` can serve the same-origin page for a cross-origin URL). No P0 or P1 is open.",
       "Operator notes: BUG-22 keeps the raw `?url=` as the cache key, so a differently written URL can crawl the same site again. BUG-23, a trailing-dot host that slips past the SSRF check, is not reachable on this Cloudflare deploy; it is a hard gate before any Node or Bun entry. The budget is per isolate, not global.",
     ],
-    href: "/releases/0.4.0/",
+    href: "/releases/0.4.0",
     status: "released",
   },
   {

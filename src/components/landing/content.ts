@@ -26,6 +26,7 @@ export const navLinks = [
   { label: "Surface", href: "#surface" },
   { label: "Agents", href: "#agents" },
   { label: "Docs", href: "/docs" },
+  { label: "Release notes", href: "/releases/" },
 ];
 
 export const hero = {

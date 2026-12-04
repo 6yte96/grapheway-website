@@ -6,10 +6,15 @@ const site = PROJECT_CONFIG.meta.url.replace(/\/+$/, "");
 /** Absolute URL of the social card. metadataBase must not double the base path. */
 export const OG_IMAGE = `${site}/og.png`;
 
-/** Absolute canonical URL for a site path. Always uses a trailing slash. */
+/**
+ * Absolute canonical URL for a site path. Uses a trailing slash, except for
+ * file-like final segments such as `0.4.0`, where Vercel strips the slash.
+ */
 export function canonical(path = "/"): string {
   let clean = path.startsWith("/") ? path : `/${path}`;
-  if (clean !== "/" && !clean.endsWith("/")) clean = `${clean}/`;
+  const lastSegment = clean.split("/").pop() ?? "";
+  const fileLike = lastSegment.includes(".");
+  if (clean !== "/" && !clean.endsWith("/") && !fileLike) clean = `${clean}/`;
   return `${site}${clean}`;
 }
 

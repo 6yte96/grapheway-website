@@ -29,7 +29,7 @@ export async function generateMetadata() {
     title: `0.4.0: open the graph, budget the host | grapheway`,
     description:
       "The hosted demo gets a real graph viewer, the full graph data surface and a fail-closed Free-plan budget, and the demo core moves behind one host-neutral adapter with a documented kill switch.",
-    path: "/releases/0.4.0/",
+    path: "/releases/0.4.0",
     imageAlt: "0.4.0: open the graph, budget the host",
   });
 }
@@ -59,7 +59,7 @@ export default async function Release040Page() {
       )
       .replace(/<\/table>/g, "</table></div>");
 
-  const url = canonical("/releases/0.4.0/");
+  const url = canonical("/releases/0.4.0");
 
   return (
     <article className="gw-sub gw-article gw-release-note">
@@ -69,7 +69,7 @@ export default async function Release040Page() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }}
         />
 
-        <Link href="/releases" className="gw-textlink gw-release-note__back">
+        <Link href="/releases/" className="gw-textlink gw-release-note__back">
           All releases
         </Link>
 
@@ -122,7 +122,7 @@ export default async function Release040Page() {
               <code>npx -y grapheway@latest audit https://your.site</code>
             </div>
             <div className="gw-cta__links">
-              <Link href="/releases" className="gw-textlink">
+              <Link href="/releases/" className="gw-textlink">
                 All releases
                 <ArrowUpRight />
               </Link>
@@ -136,7 +136,7 @@ export default async function Release040Page() {
 
         <p className="gw-sub__note">
           Written by 6yte96, the maintainer of grapheway.{" "}
-          <Link href="/releases">More releases</Link> /{" "}
+          <Link href="/releases/">More releases</Link> /{" "}
           <Link href="/docs">Docs</Link> /{" "}
           <Link href="/readiness">Agent Readiness Index</Link>
         </p>
@@ -151,7 +151,7 @@ const articleLd = {
   headline: "0.4.0: open the graph, budget the host",
   description:
     "The hosted demo gets a real graph viewer, the full graph data surface and a fail-closed Free-plan budget, and the demo core moves behind one host-neutral adapter with a documented kill switch.",
-  url: canonical("/releases/0.4.0/"),
+  url: canonical("/releases/0.4.0"),
   datePublished: "2026-12-04",
   dateModified: "2026-12-04",
   image: OG_IMAGE,

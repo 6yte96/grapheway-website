@@ -112,7 +112,9 @@ const pages = [
 
 const entries = pages
   .map((page) => {
-    const loc = page.path ? `${SITE_URL}/${page.path}/` : `${SITE_URL}/`;
+    const lastSegment = page.path.split("/").pop() ?? "";
+    const trailing = page.path && !lastSegment.includes(".") ? "/" : "";
+    const loc = page.path ? `${SITE_URL}/${page.path}${trailing}` : `${SITE_URL}/`;
     return `  <url>
     <loc>${loc}</loc>
     <lastmod>${today}</lastmod>

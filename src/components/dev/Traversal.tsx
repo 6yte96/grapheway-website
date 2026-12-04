@@ -1,4 +1,4 @@
-import { ArrowRight, CheckIcon, CloseIcon, ExternalIcon, SearchIcon } from "./icons";
+import { ArrowRight, CheckIcon, CloseIcon, SearchIcon } from "./icons";
 
 function CrossList() {
   return (
@@ -129,22 +129,6 @@ action("check_status", { serial })`}</code>
               </span>
             </div>
           </article>
-        </div>
-
-        <div className="dev-proof">
-          <div className="dev-proof__stat">
-            <strong>28</strong>
-            <span>average score / 100</span>
-          </div>
-          <p>
-            We audited 30 of the documentation sites AI assistants read most. The
-            average agent-readiness score was 28/100. None scored B or better. The
-            gap is structure, not content.
-          </p>
-          <a href="/readiness/" className="dev-textlink">
-            Open the readiness index
-            <ExternalIcon size={12} />
-          </a>
         </div>
       </div>
     </section>

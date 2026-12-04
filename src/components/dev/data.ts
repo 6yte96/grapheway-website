@@ -69,10 +69,10 @@ export const QUICKSTART = {
 } as const;
 
 export const CONSOLE_KPI = [
-  { label: "Typed Nodes", value: "1,195", note: "page + section nodes" },
-  { label: "Graph Edges", value: "3,914", note: "typed + provenance tagged" },
-  { label: "Exposed Actions", value: "4", note: "built in, plus yours" },
-  { label: "Scrape Overhead", value: "0%", note: "structured JSON, no DOM guessing" },
+  { label: "Typed Nodes", value: "1,195" },
+  { label: "Graph Edges", value: "3,914" },
+  { label: "Exposed Actions", value: "4" },
+  { label: "Scrape Overhead", value: "0%" },
 ] as const;
 
 export type DemoNode = {

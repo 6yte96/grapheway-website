@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CodeCard } from "./CodeCard";
 import { useTabKeys } from "./useTabKeys";
-import { CodeIcon, LayersIcon, NodesIcon } from "./icons";
+import { ArrowRight, CodeIcon, LayersIcon, NodesIcon } from "./icons";
 
 const TABS = [
   {
@@ -151,17 +151,10 @@ export function ConfigSwitcher() {
           ))}
         </div>
 
-        <div className="dev-inline-stats" aria-label="Package facts">
-          <span>
-            <strong>0</strong> runtime dependencies
-          </span>
-          <span>
-            <strong>6</strong> subpath exports
-          </span>
-          <span>
-            <strong>4</strong> graph tools
-          </span>
-        </div>
+        <a href="#exports" className="dev-textlink dev-split__more">
+          See the six exports
+          <ArrowRight size={12} />
+        </a>
       </div>
 
       <div className="dev-split__visual">

@@ -195,6 +195,24 @@ function CompatInspector() {
         ))}
       </div>
 
+      <div className={`dev-compat-preview ${mounted ? "is-on" : ""}`}>
+        <div className="dev-compat-preview__bar">
+          <span>llms.txt</span>
+          <span>{mounted ? "generated preview" : "not mounted"}</span>
+        </div>
+        <pre tabIndex={0}>
+          <code>{mounted
+            ? `# Acme Gadgets
+> API-powered gadgets for everyone
+
+## Getting Started
+- [Install the SDK](/docs/install)
+- [Quickstart](/docs/quickstart)`
+            : `No legacy files mounted.
+The graph, /agent and /mcp still work.`}</code>
+        </pre>
+      </div>
+
       <div className="dev-inspect__note">
         {mounted
           ? "Generated from the same config. No second source of truth."

@@ -11,6 +11,7 @@ import { GetStarted } from "@/components/dev/GetStarted";
 import { Hero } from "@/components/dev/Hero";
 import { Narrative } from "@/components/dev/Narrative";
 import { ProbeDemo } from "@/components/dev/ProbeDemo";
+import { ProofBand } from "@/components/dev/ProofBand";
 import { Traversal } from "@/components/dev/Traversal";
 import { UseCases } from "@/components/dev/UseCases";
 import { FAQS, GETTING_STARTED, SITE } from "@/components/dev/data";
@@ -60,6 +61,7 @@ export default function LandingPage() {
       <DevHeader />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <ProofBand />
         <ConfigSwitcher />
         <Architecture />
         <ProbeDemo />

@@ -73,12 +73,12 @@ const INITIAL_LOGS: LogEntry[] = [
   },
 ];
 
-const VIEWS: { id: View; label: string; icon: React.ReactNode; meta: string }[] = [
-  { id: "discovery", label: "Discovery", icon: <DiscoveryIcon size={15} />, meta: "card" },
-  { id: "graph", label: "Graph Explorer", icon: <NodesIcon size={15} />, meta: "1,195" },
-  { id: "mcp", label: "MCP Surface", icon: <ServerIcon size={15} />, meta: "4 tools" },
-  { id: "actions", label: "Actions", icon: <BoltIcon size={15} />, meta: "4" },
-  { id: "compat", label: "Compat", icon: <LayersIcon size={15} />, meta: "optional" },
+const VIEWS: { id: View; label: string; icon: React.ReactNode }[] = [
+  { id: "discovery", label: "Discovery", icon: <DiscoveryIcon size={15} /> },
+  { id: "graph", label: "Graph Explorer", icon: <NodesIcon size={15} /> },
+  { id: "mcp", label: "MCP Surface", icon: <ServerIcon size={15} /> },
+  { id: "actions", label: "Actions", icon: <BoltIcon size={15} /> },
+  { id: "compat", label: "Compat", icon: <LayersIcon size={15} /> },
 ];
 
 const TOOL_RESULTS: Record<string, { result: string; node: string }> = {
@@ -290,7 +290,6 @@ export function ConsolePreview() {
           <div className="dev-kpi__item" key={item.label}>
             <span className="dev-kpi__label">{item.label}</span>
             <strong className="dev-kpi__value">{item.value}</strong>
-            <span className="dev-kpi__note">{item.note}</span>
           </div>
         ))}
       </div>
@@ -321,7 +320,6 @@ export function ConsolePreview() {
             >
               <span className="dev-console__nav-icon">{item.icon}</span>
               <span>{item.label}</span>
-              <span className="dev-console__nav-meta">{item.meta}</span>
             </button>
           ))}
           <div className="dev-console__side-foot">
@@ -339,7 +337,7 @@ export function ConsolePreview() {
                   <p className="dev-panel__sub">
                     {query
                       ? `${matching.length} matching nodes`
-                      : "Curated view of a real probe of expressjs.com"}
+                      : "Real probe, expressjs.com"}
                   </p>
                 </div>
                 <label className="dev-field">

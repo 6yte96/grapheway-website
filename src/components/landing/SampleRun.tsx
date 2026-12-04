@@ -1,3 +1,5 @@
+import { CopyButton } from "./CopyButton";
+
 const files = [
   "grapheway.config.ts",
   "middleware.ts",
@@ -25,7 +27,16 @@ export function SampleRun() {
         <div className="gw-run">
           <div className="gw-run__bar">
             <span className="gw-run__bar-label">Sample run</span>
-            <span>Next.js</span>
+            <span className="gw-run__bar-tools">
+              <span>Next.js</span>
+              <CopyButton
+                value="npx grapheway init"
+                label="Copy"
+                copiedLabel="Copied"
+                ariaLabel="Copy the sample init command"
+                className="gw-run__copy"
+              />
+            </span>
           </div>
 
           <div className="gw-run__body">

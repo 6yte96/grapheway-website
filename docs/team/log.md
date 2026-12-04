@@ -108,3 +108,13 @@ robots, sitemap (40 locs), canonical and version `0.3.2` are unchanged. No
   dotted segment as a file extension, so the canonical and sitemap point at a
   redirect. P1 filed; kept 0.4.0 live rather than roll back to the 0.3.2 truth
   drift. Blocked on the release URL form. Next: SEO Engineer
+- Step 18 (Frontend Designer): fixed the 0.4.0 release URL form to the served
+  slashless `/releases/0.4.0`, updated canonical/OG/JSON-LD/sitemap/list links,
+  added Release notes to the primary nav, and deployed `8d70008` as
+  `dpl_MsSb9QHNULpkWsTfwy4ohLg4eWU4`. LIVE_TRUTH 16/16.
+- Step 19 (Frontend Designer): implemented the landing UI/UX audit - one 1140px
+  axis, surface tokens, stacked section 3/4 eyebrows, sans section 3/4 headings,
+  centered section 2 statement with split cards, stats typography, feature card
+  grid, terminal copy, mid-page grid. Fixed the founder's section 2 block
+  alignment (700px lede centered under the 980px heading). Built and
+  screenshotted; no deploy yet.

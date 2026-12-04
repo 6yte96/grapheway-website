@@ -75,11 +75,18 @@ latest one.
     `LIVE_TRUTH` 16/16 pass; the canonical `/releases/0.4.0/` URL returns 308 to
     the slashless form, so the step is blocked on a URL-form decision and a
     `vercel.json` routing change. Next: SEO Engineer.
+18. [Step 18](handoffs/step18.md): fixed the 0.4.0 release URL form to the
+    served `/releases/0.4.0` and added Release notes to the primary nav.
+    Deployed `8d70008`; canonical, OG, JSON-LD, sitemap and list links all use
+    the 200 form, the nav is live, `LIVE_TRUTH` is 16/16. Next: 6yte96.
+19. [Step 19](handoffs/step19.md): implemented the landing UI/UX audit on one
+    1140px axis, with stacked section eyebrows, sans section 3/4 headings, a
+    centered section 2 statement and split cards, stats typography, feature
+    cards, terminal copy, surface tokens and the mid-page grid. Built and
+    screenshotted; awaiting the production decision. Next: 6yte96.
 
 ## Blocked
 
-- Step 17 is deployed but not shippable-ready: the canonical `/releases/0.4.0/`
-  URL returns `308`. Hold with [SEO Engineer](handoffs/step17.md) on the release
-  URL form.
+None. Step 17's URL-form block is resolved by step 18.
 
 ## Decisions needed

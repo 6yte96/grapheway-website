@@ -18,7 +18,7 @@ export function Agents() {
           </div>
           <div className="gw-section__title">
             <h2 className="gw-h2">
-              {agents.titleLead} <em>{agents.titleAccent}</em>
+              {agents.titleLead} {agents.titleAccent}
             </h2>
             <p className="gw-lede">{agents.lede}</p>
           </div>

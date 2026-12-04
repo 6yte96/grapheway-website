@@ -25,7 +25,7 @@ export function Surface() {
           </div>
           <div className="gw-section__title">
             <h2 className="gw-h2">
-              {surface.titleLead} <em>{surface.titleAccent}</em>
+              {surface.titleLead} {surface.titleAccent}
             </h2>
             <p className="gw-lede">{surface.lede}</p>
           </div>

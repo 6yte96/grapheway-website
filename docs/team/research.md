@@ -13,3 +13,7 @@ Each brief answers one decision. Link it here when it lands.
 ## Open questions
 
 ## Answered
+
+- [Landing page UI/UX audit](research/landing-ui-audit.md): founder audit with
+  the token, alignment, typography, surface and component rules for the landing
+  page.

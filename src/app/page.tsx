@@ -7,6 +7,7 @@ import { ExportsGrid } from "@/components/dev/ExportsGrid";
 import { FAQ } from "@/components/dev/FAQ";
 import { GetStarted } from "@/components/dev/GetStarted";
 import { Hero } from "@/components/dev/Hero";
+import { Quickstart } from "@/components/dev/Quickstart";
 import { Narrative } from "@/components/dev/Narrative";
 import { ProbeDemo } from "@/components/dev/ProbeDemo";
 import { ProofBand } from "@/components/dev/ProofBand";
@@ -62,6 +63,23 @@ export default function LandingPage() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <ProofBand />
+        <section
+          className="dev-section dev-section--ruled dev-quickstart-section"
+          aria-labelledby="quickstart-title"
+        >
+          <div className="dev-wrap">
+            <div className="dev-section__head dev-section__head--wide">
+              <div>
+                <h2 className="dev-h2" id="quickstart-title">Choose your path.</h2>
+              </div>
+              <p className="dev-body dev-section__lede">
+                Add an agent surface to a site you own, or inspect a public site
+                with the probe. Both start from one command.
+              </p>
+            </div>
+            <Quickstart />
+          </div>
+        </section>
         <ConfigSwitcher />
         <Architecture />
         <ProbeDemo />

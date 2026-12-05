@@ -814,7 +814,7 @@ body:has(.gw-dev) {
 
 .dev-hero {
   position: relative;
-  padding-top: clamp(48px, 6vw, 76px);
+  padding-top: clamp(64px, 8vw, 104px);
   padding-bottom: clamp(64px, 8vw, 96px);
 }
 
@@ -837,20 +837,24 @@ body:has(.gw-dev) {
 
 .dev-hero__head {
   position: relative;
-  max-width: 1120px;
-  margin-bottom: clamp(24px, 3.4vw, 38px);
+  max-width: 980px;
+  margin: 0 auto clamp(18px, 2.5vw, 28px);
+  text-align: center;
   animation: dev-rise 700ms var(--ease) both;
 }
 
 .dev-hero__copy {
-  max-width: 780px;
+  max-width: 760px;
   min-width: 0;
+  margin-inline: auto;
+  text-align: center;
   animation: dev-rise 700ms 60ms var(--ease) both;
 }
 
 .dev-h1 {
-  max-width: 18ch;
-  font-size: clamp(3rem, 6.4vw, 5.4rem);
+  max-width: 16ch;
+  margin-inline: auto;
+  font-size: clamp(3.25rem, 7vw, 6.25rem);
   font-weight: 600;
   letter-spacing: -0.058em;
   line-height: 0.96;
@@ -880,8 +884,8 @@ body:has(.gw-dev) {
 }
 
 .dev-lede {
-  max-width: 61ch;
-  margin-top: 22px;
+  max-width: 66ch;
+  margin: 0 auto;
   color: var(--body);
   font-size: clamp(15px, 1.25vw, 16.5px);
   line-height: 1.7;
@@ -891,6 +895,7 @@ body:has(.gw-dev) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   margin-top: 26px;
 }
@@ -900,6 +905,7 @@ body:has(.gw-dev) {
 }
 
 .dev-hero__fineprint {
+  text-align: center;
   margin-top: 16px;
   color: var(--muted);
   font-family: var(--mono);
@@ -910,7 +916,8 @@ body:has(.gw-dev) {
 
 .dev-hero__console {
   position: relative;
-  margin-top: clamp(26px, 3.5vw, 40px);
+  margin: clamp(42px, 6vw, 72px) auto 0;
+  max-width: 1120px;
   animation: dev-rise 800ms 140ms var(--ease) both;
 }
 
@@ -5874,5 +5881,200 @@ body:has(.gw-dev) {
 
   .dev-edge {
     stroke: CanvasText;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Landing page refresh: clearer reading rhythm and stronger legibility
+   -------------------------------------------------------------------------- */
+
+.gw-dev {
+  --bg: #0b0e0e;
+  --bg-soft: #101414;
+  --surface: #151a1a;
+  --surface-2: #1b2121;
+  --surface-3: #232a29;
+  --ink: #f4f7f6;
+  --body: #b4bfbc;
+  --muted: #9aa6a3;
+  --faint: #879390;
+  --line: rgba(221, 239, 233, 0.1);
+  --line-strong: rgba(221, 239, 233, 0.19);
+}
+
+.dev-hero {
+  padding-top: clamp(48px, 6vw, 76px);
+  padding-bottom: clamp(48px, 6vw, 72px);
+}
+
+.dev-h1 {
+  max-width: 16ch;
+  font-size: clamp(3.1rem, 6.5vw, 5.8rem);
+}
+
+.dev-lede {
+  font-size: clamp(16px, 1.3vw, 17px);
+  line-height: 1.72;
+}
+
+.dev-hero__console {
+  max-width: 1160px;
+  margin-top: clamp(34px, 4.5vw, 58px);
+}
+
+.dev-ecosystem {
+  margin-top: clamp(28px, 3.5vw, 40px);
+}
+
+.dev-section {
+  padding-block: clamp(64px, 7vw, 104px);
+}
+
+.gw-dev main > section.dev-section:nth-of-type(even) {
+  background:
+    radial-gradient(ellipse 70% 75% at 50% 0%, rgba(255, 255, 255, 0.025), transparent 72%),
+    var(--bg-soft);
+}
+
+.dev-section--ruled {
+  border-top-color: var(--line);
+}
+
+.dev-section__head {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.8fr);
+  gap: clamp(28px, 6vw, 88px);
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.dev-h2 {
+  font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+  line-height: 1.06;
+}
+
+.dev-body,
+.dev-section__lede {
+  font-size: clamp(15px, 1.15vw, 16px);
+  line-height: 1.72;
+}
+
+.dev-proofband {
+  border-block-color: var(--line-strong);
+  background:
+    linear-gradient(90deg, rgba(16, 185, 129, 0.07), transparent 44%),
+    var(--bg);
+}
+
+.dev-proofband__inner {
+  padding-block: clamp(28px, 3vw, 38px);
+}
+
+.dev-proofband__line {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.dev-proofband__stats span {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.dev-quickstart-section .dev-quickstart {
+  margin-top: 0;
+  border-color: var(--line-strong);
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+}
+
+.dev-quickstart__tab {
+  min-height: 44px;
+  font-size: 10px;
+}
+
+.dev-quickstart__note {
+  font-size: 13px;
+}
+
+.dev-quickstart__secondary-note,
+.dev-quickstart__foot > span {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.dev-feature-row p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.dev-feature-row h3 {
+  font-size: 14px;
+}
+
+.dev-export p,
+.dev-step > p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.dev-step__code pre {
+  font-size: 9px;
+}
+
+.dev-final-cta p {
+  font-size: 13px;
+}
+
+.dev-hero__fineprint {
+  font-size: 9px;
+}
+
+@media (max-width: 900px) {
+  .dev-section__head {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .dev-hero {
+    padding-top: 44px;
+    padding-bottom: 52px;
+  }
+
+  .dev-h1 {
+    font-size: clamp(3rem, 10vw, 4.5rem);
+  }
+
+  .dev-section {
+    padding-block: 64px;
+  }
+
+  .dev-section__head {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 560px) {
+  .dev-hero {
+    padding-top: 38px;
+  }
+
+  .dev-h1 {
+    font-size: clamp(2.55rem, 11vw, 3.2rem);
+  }
+
+  .dev-lede {
+    font-size: 15px;
+  }
+
+  .dev-section {
+    padding-block: 54px;
+  }
+
+  .dev-section__head {
+    margin-bottom: 24px;
+  }
+
+  .dev-quickstart__tab {
+    padding-inline: 10px;
   }
 }

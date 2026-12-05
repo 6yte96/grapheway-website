@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ConsolePreview } from "./ConsolePreview";
 import { DevCopy } from "./DevCopy";
-import { Quickstart } from "./Quickstart";
 import { ECOSYSTEM } from "./data";
 import { ArrowRight, ArrowUpRight } from "./icons";
 
@@ -66,7 +65,6 @@ export function Hero() {
           </ul>
         </div>
 
-        <Quickstart />
       </div>
     </section>
   );

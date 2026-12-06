@@ -11,6 +11,8 @@ const NAV = [
   { label: "Use cases", href: "#use-cases" },
   { label: "Live graph", href: "#live-graph" },
   { label: "Docs", href: "/docs/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "Release notes", href: "/releases/" },
 ] as const;
 
 export function SiteHeader({ home = true }: { home?: boolean }) {

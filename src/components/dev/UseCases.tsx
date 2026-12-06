@@ -15,7 +15,8 @@ export function UseCases() {
         <div className="dev-section__head dev-section__head--wide">
           <div>
             <h2 className="dev-h2" id="use-cases-title">
-              One graph. Many front doors.
+              One graph.
+              <span className="juice-accent-line">Many front doors.</span>
             </h2>
           </div>
           <p className="dev-body dev-section__lede">

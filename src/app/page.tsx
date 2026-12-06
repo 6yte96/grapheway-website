@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { ActionsShowcase } from "@/components/dev/ActionsShowcase";
 import { Architecture } from "@/components/dev/Architecture";
 import { CompareTable } from "@/components/dev/CompareTable";
-import { ConsolePreview } from "@/components/dev/ConsolePreview";
 import { ConfigSwitcher } from "@/components/dev/ConfigSwitcher";
 import { ExportsGrid } from "@/components/dev/ExportsGrid";
 import { FAQ } from "@/components/dev/FAQ";
@@ -64,28 +63,6 @@ export default function LandingPage() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <ProofBand />
-        <section
-          className="dev-section dev-section--ruled dev-livegraph"
-          id="live-graph"
-          aria-labelledby="live-graph-title"
-        >
-          <div className="dev-wrap">
-            <div className="dev-section__head dev-section__head--wide">
-              <div>
-                <h2 className="dev-h2" id="live-graph-title">
-                  Explore a live graph.
-                </h2>
-              </div>
-              <p className="dev-body dev-section__lede">
-                Search nodes, inspect their connections, and run agent actions
-                against a real Express.js probe snapshot.
-              </p>
-            </div>
-            <div className="dev-livegraph__frame">
-              <ConsolePreview />
-            </div>
-          </div>
-        </section>
         <section
           className="dev-section dev-section--ruled dev-quickstart-section"
           aria-labelledby="quickstart-title"

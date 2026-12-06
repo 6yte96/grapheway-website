@@ -52,9 +52,8 @@ export function Narrative() {
         <div className="dev-narrative__grid">
           <div className="dev-narrative__aside">
             <h2 className="dev-h2" id="why-title">
-              The web should{" "}
-              <br />
-              describe itself.
+              The web should
+              <span className="juice-accent-line">describe itself.</span>
             </h2>
             <p className="dev-body">
               Agents are becoming the first reader of every docs page, product

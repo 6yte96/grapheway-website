@@ -8,9 +8,8 @@ export function FAQ() {
         <div className="dev-faq">
           <div className="dev-faq__aside">
             <h2 className="dev-h2" id="faq-title">
-              The questions{" "}
-              <br />
-              engineers ask first.
+              The questions
+              <span className="juice-accent-line">engineers ask first.</span>
             </h2>
             <p className="dev-body">
               Short answers, with the real endpoints and limits. If something is

@@ -1,7 +1,7 @@
 import Link from "next/link";
+import { ConsolePreview } from "./ConsolePreview";
 import { DevCopy } from "./DevCopy";
 import { ECOSYSTEM, SITE } from "./data";
-import { HeroIllustration } from "./HeroIllustration";
 import { ArrowRight, ArrowUpRight } from "./icons";
 
 export function Hero() {
@@ -53,7 +53,9 @@ export function Hero() {
           </p>
         </div>
 
-        <HeroIllustration />
+        <div className="dev-hero__console" id="live-graph">
+          <ConsolePreview />
+        </div>
 
         <div className="dev-ecosystem" aria-label="Works with">
           <span className="dev-ecosystem__label">Runs where you already deploy.</span>

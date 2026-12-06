@@ -7,11 +7,10 @@ import { ArrowRight, CloseIcon, GithubIcon, GraphMark, MenuIcon } from "@/compon
 import { SITE } from "@/components/dev/data";
 
 const NAV = [
-  { label: "Protocol", href: "#protocol" },
-  { label: "Endpoints", href: "#endpoints" },
-  { label: "Probe", href: "#probe" },
+  { label: "How it works", href: "#endpoints" },
+  { label: "Use cases", href: "#use-cases" },
+  { label: "Live graph", href: "#live-graph" },
   { label: "Docs", href: "/docs/" },
-  { label: "Compare", href: "#compare" },
 ] as const;
 
 export function SiteHeader({ home = true }: { home?: boolean }) {

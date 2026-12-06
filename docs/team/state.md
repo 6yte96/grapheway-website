@@ -1,23 +1,22 @@
 ---
 type: tracker
-description: Audited and redesigned the landing page flow and visual system; waiting on QA and the founder gates.
+description: Applied the warm glass landing visual system to the existing Grapheway product story; ready for QA.
 generated:
   by: frontend-builder/deepseek-v4.1-flash
-  at: 2026-12-05T00:00:00Z
+  at: 2026-12-06T00:00:00Z
 ---
 
 # Run State
 
 ## Goal
 
-- Ship the developer-focused Grapheway landing page and unify every route on the
-  same dark console theme: landing, docs, writing, indexes, releases, setup and
-  404\.
+- Apply the supplied warm glass design to the Grapheway landing page while
+  retaining the existing product story, working interactions and static export.
 
 ## Phase
 
-- ui. Audited and redesigned the complete landing page hierarchy, section flow,
-  visual rhythm and legibility. Next is QA.
+- deploy. Production build and deployment gate passed on a clean snapshot of
+  `main` with only the landing changes applied. Preparing the authorized push.
 
 ## Decisions
 
@@ -47,6 +46,14 @@ generated:
   disabled so the legacy content CSS keeps its layout and list semantics.
 - Moved every subpage to the emerald, Instrument Sans, Instrument Mono theme.
   Removed the serif display accents, lime palette and all page kickers.
+- Adapted the landing page to the supplied warm black, gold and glass style in
+  its scoped stylesheet. Preserved current copy, product proof, console demo,
+  navigation and interaction behavior; added no index table or dependency.
+- Kept the locally hosted Instrument Sans and JetBrains Mono fonts to preserve
+  offline-safe static builds.
+- Extended the visual treatment to proof metrics, architecture, probe terminal,
+  product comparison, use cases, narrative, setup steps, FAQ and footer. Added a
+  versioned beta pill to the existing hero.
 
 ## Constraints
 
@@ -61,25 +68,30 @@ generated:
 
 ## Changed
 
-- `src/app/page.tsx`, `src/components/dev/Hero.tsx`: moved quickstart out of the
-  oversized hero and gave it a clear section after the proof band.
-- `src/app/landing-dev.css`: refined hero alignment and width, contrast, type
-  scale, section spacing, alternating section surfaces and quickstart styling.
+- `src/app/landing-dev.css`, `src/components/dev/Hero.tsx`: applied the warm
+  glass art direction across all landing sections and added a beta/version pill.
+  Existing section copy and interactions remain.
 
 ## Tests
 
-- Local Next.js preview compiled and rendered. Reviewed 1440px and 390px
-  screenshots. Automated tests and production build not run.
+- `bun run build` passed, including Next.js compilation, type validation, and
+  static export of all 44 pages. Build emitted the existing multiple-lockfile
+  workspace-root warning. Browser screenshots were unavailable because the
+  sandbox denied local browser socket access.
+- Clean production snapshot: `VERCEL_ENV=production bun run build` passed and
+  `node --test tests/deploy/` passed (28 pass, 0 fail, 26 live checks skipped).
+  The dirty worktree's unrelated unreleased v0.4.1 entry was excluded.
 
 ## Risks
 
-- Automated responsive and accessibility checks were not rerun in this UI pass.
+- Responsive and accessibility behavior still needs browser QA.
 - The project has pre-existing unrelated worktree changes; they were left
   intact.
 
 ## Next
 
-- `/attack` for an independent QA pass, then `/deploy`.
+- Push the landing-only commit to `origin/main`, confirm Vercel production is
+  Ready, and verify the live homepage and agent endpoints.
 
 ## Approval
 
@@ -98,6 +110,9 @@ generated:
 ## History
 <!-- Newest first. Keep the newest 20. Rewrite this section; never append a second one. -->
 
+- 2026-12-06: Extended the Juice warm glass treatment through every landing
+  section and added a beta/version pill. Clean production build and static
+  deployment checks passed; preparing the authorized push.
 - 2026-12-05: Audited the complete landing page, moved quickstart after the
   proof band, and refreshed section contrast, typography and spacing across the
   page.

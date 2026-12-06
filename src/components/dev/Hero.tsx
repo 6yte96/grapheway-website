@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ConsolePreview } from "./ConsolePreview";
 import { DevCopy } from "./DevCopy";
-import { ECOSYSTEM } from "./data";
+import { ECOSYSTEM, SITE } from "./data";
 import { ArrowRight, ArrowUpRight } from "./icons";
 
 export function Hero() {
@@ -10,6 +10,10 @@ export function Hero() {
       <div className="dev-hero__grid-bg" aria-hidden="true" />
       <div className="dev-wrap">
         <div className="dev-hero__head">
+        <p className="dev-hero__eyebrow">
+          <span aria-hidden="true" />
+          MCP BETA / {SITE.version}
+        </p>
           <h1 className="dev-h1" id="hero-title">
             <span>Turn your site</span>{" "}
             <span>
